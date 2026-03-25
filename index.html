@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAS Fusion Wellness Kitchen — 36 Recipes by Amish Shah</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;--navy-mid:#122040;--navy-light:#1a3060;
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f5e6b8;
+  --cream:#faf6ed;--white:#fff;--text-dark:#1a1a2e;--text-mid:#3a3a5c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#09111f;font-family:'Josefin Sans',sans-serif;color:var(--text-dark);overflow:hidden;height:100vh;}
+
+/* TOP BAR */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:2000;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#1a2a50 100%);
+  border-bottom:2px solid var(--gold);padding:9px 16px;
+  display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.top-logo{width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:700;font-size:16px;color:var(--navy);
+  box-shadow:0 0 14px rgba(201,168,76,.5);flex-shrink:0;}
+.top-title{flex:1;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--gold-light);text-transform:uppercase;}
+.top-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.tbtn{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.35);
+  color:var(--gold-light);padding:5px 12px;border-radius:20px;
+  font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:1.5px;
+  cursor:pointer;transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.tbtn:hover,.tbtn.active{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+
+/* PROGRESS */
+#pbar{position:fixed;top:60px;left:0;right:0;height:3px;z-index:1999;background:rgba(255,255,255,.06);}
+#pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0%;transition:width .2s;}
+
+/* STAGE */
+#stage{position:fixed;top:63px;left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  perspective:2400px;padding:10px;}
+
+/* BOOK */
+#book{position:relative;width:min(900px,96vw);height:min(610px,88vh);transform-style:preserve-3d;}
+.p-wrap{position:absolute;inset:0;display:flex;align-items:stretch;transform-style:preserve-3d;}
+
+/* Pages */
+#left-page,#right-page{width:50%;height:100%;overflow:hidden;background:var(--cream);}
+#left-page{border-radius:12px 0 0 12px;border-right:1px solid rgba(201,168,76,.25);}
+#right-page{border-radius:0 12px 12px 0;}
+.spine{width:8px;flex-shrink:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.05));
+  position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);z-index:10;pointer-events:none;}
+.book-shadow{position:absolute;bottom:-20px;left:5%;right:5%;height:25px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.45),transparent 70%);pointer-events:none;}
+
+/* COVER FULL-SPREAD: occupies both pages */
+#cover-spread{position:absolute;inset:0;border-radius:12px;overflow:hidden;z-index:5;}
+
+/* Flip layer */
+#flip-layer{position:absolute;inset:0;pointer-events:none;z-index:50;transform-style:preserve-3d;}
+
+/* Scroller */
+.page-scroller{width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;}
+.page-scroller::-webkit-scrollbar{width:4px;}
+.page-scroller::-webkit-scrollbar-thumb{background:rgba(201,168,76,.3);border-radius:4px;}
+
+/* NAV ARROWS */
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);
+  border:none;font-size:22px;cursor:pointer;z-index:1500;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);transition:transform .2s,opacity .2s;}
+.nav-arrow:hover{transform:translateY(-50%) scale(1.1);}
+.nav-arrow:disabled{opacity:.2;cursor:default;transform:translateY(-50%);}
+#prev-btn{left:6px;}#next-btn{right:6px;}
+.page-counter{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;
+  color:rgba(201,168,76,.6);z-index:1500;
+  background:rgba(10,22,40,.7);padding:5px 16px;border-radius:20px;
+  border:1px solid rgba(201,168,76,.2);}
+
+/* SEARCH */
+#search-ov{display:none;position:fixed;inset:0;z-index:3000;
+  background:rgba(5,12,28,.96);backdrop-filter:blur(12px);
+  flex-direction:column;align-items:center;padding-top:80px;}
+#search-ov.on{display:flex;}
+#s-input{width:min(580px,90vw);padding:14px 22px;font-size:17px;
+  font-family:'Josefin Sans',sans-serif;letter-spacing:1px;
+  background:rgba(255,255,255,.06);border:2px solid var(--gold);
+  border-radius:40px;color:var(--gold-light);outline:none;}
+#s-input::placeholder{color:rgba(201,168,76,.35);}
+#s-results{width:min(580px,90vw);margin-top:16px;max-height:55vh;overflow-y:auto;}
+.s-item{padding:12px 16px;border-bottom:1px solid rgba(201,168,76,.15);
+  color:var(--gold-pale);font-size:13px;cursor:pointer;border-radius:6px;transition:background .2s;}
+.s-item:hover{background:rgba(201,168,76,.1);}
+.s-item strong{color:var(--gold);}
+#s-close{position:absolute;top:18px;right:26px;color:var(--gold);font-size:28px;cursor:pointer;background:none;border:none;}
+
+/* DRAWER */
+#drawer{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:1800;
+  background:linear-gradient(180deg,var(--navy) 0%,#0e1e3a 100%);
+  border-right:1px solid rgba(201,168,76,.25);
+  transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;padding-top:68px;}
+#drawer.on{transform:translateX(0);}
+#dov{display:none;position:fixed;inset:0;z-index:1700;background:rgba(0,0,0,.5);}
+#dov.on{display:block;}
+#drawer h3{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;padding:14px 18px 6px;border-bottom:1px solid rgba(201,168,76,.15);}
+.d-item{padding:8px 18px 8px 22px;color:var(--gold-pale);font-size:11px;
+  letter-spacing:.7px;cursor:pointer;border-left:3px solid transparent;
+  transition:all .18s;display:flex;align-items:center;gap:8px;}
+.d-item:hover{color:var(--gold);border-left-color:var(--gold);background:rgba(201,168,76,.06);}
+.d-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* ── CONTENT STYLES ── */
+
+/* Cover */
+.cover{background:linear-gradient(160deg,#0a1628 0%,#122040 45%,#16284a 80%,#0d1a33 100%);
+  height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;padding:30px;text-align:center;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(201,168,76,.09) 0%,transparent 70%);}
+.c-corner{position:absolute;width:100px;height:100px;border:1px solid rgba(201,168,76,.22);}
+.c-corner.tl{top:18px;left:18px;border-right:none;border-bottom:none;}
+.c-corner.tr{top:18px;right:18px;border-left:none;border-bottom:none;}
+.c-corner.bl{bottom:18px;left:18px;border-right:none;border-top:none;}
+.c-corner.br{bottom:18px;right:18px;border-left:none;border-top:none;}
+.c-logo{width:68px;height:68px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:700;font-size:26px;color:var(--navy);
+  box-shadow:0 0 40px rgba(201,168,76,.45);position:relative;z-index:1;margin-bottom:16px;}
+.c-series{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;position:relative;z-index:1;margin-bottom:10px;}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,44px);
+  font-weight:300;color:#fff;position:relative;z-index:1;line-height:1.1;margin-bottom:6px;}
+.c-title em{font-style:italic;color:var(--gold-light);}
+.c-sub{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:14px;position:relative;z-index:1;}
+.c-div{width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 12px;position:relative;z-index:1;}
+.c-author{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold-light);
+  position:relative;z-index:1;margin-bottom:4px;}
+.c-author-role{font-family:'Josefin Sans',sans-serif;font-size:9px;letter-spacing:1.5px;
+  color:rgba(255,255,255,.45);position:relative;z-index:1;margin-bottom:6px;text-transform:uppercase;line-height:1.8;}
+.c-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;
+  color:rgba(255,255,255,.55);line-height:1.6;max-width:520px;
+  position:relative;z-index:1;margin-bottom:18px;}
+.c-stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.c-stat .n{font-family:'Cinzel',serif;font-size:20px;color:var(--gold);display:block;}
+.c-stat .l{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.4);text-transform:uppercase;}
+
+/* Section header */
+.sec-pg{background:linear-gradient(135deg,var(--navy-light),var(--navy));
+  min-height:100%;display:flex;align-items:center;padding:36px 28px;border-top:3px solid var(--gold);}
+.sec-num{font-family:'Cinzel',serif;font-size:60px;color:rgba(201,168,76,.12);line-height:1;margin-right:20px;flex-shrink:0;}
+.sec-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#fff;line-height:1.2;}
+.sec-p{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:8px;line-height:1.8;}
+
+/* Recipe card */
+.r-card{background:var(--cream);}
+.r-head{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);
+  padding:20px 22px 18px;position:relative;overflow:hidden;}
+.r-head::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:16px;
+  background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+.r-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.r-num{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.7;}
+.r-badge-c{padding:2px 9px;border:1px solid rgba(201,168,76,.5);border-radius:20px;
+  font-size:9px;letter-spacing:1.5px;color:var(--gold-light);text-transform:uppercase;background:rgba(201,168,76,.1);}
+.r-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:#fff;line-height:1.1;margin-bottom:3px;}
+.r-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:rgba(255,255,255,.5);margin-bottom:12px;}
+.badges{display:flex;gap:5px;flex-wrap:wrap;position:relative;z-index:1;}
+.badge{padding:2px 9px;border-radius:20px;font-size:8.5px;letter-spacing:1px;text-transform:uppercase;font-weight:600;}
+.bg{background:rgba(80,180,100,.2);color:#7dd87a;border:1px solid rgba(80,180,100,.35);}
+.bb{background:rgba(80,140,220,.2);color:#85b8f5;border:1px solid rgba(80,140,220,.35);}
+.ba{background:rgba(201,168,76,.2);color:var(--gold-light);border:1px solid rgba(201,168,76,.35);}
+
+.r-body{padding:14px 22px 20px;}
+
+/* Serving toggle */
+.srv-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  background:rgba(10,22,40,.06);padding:8px 12px;border-radius:10px;
+  border:1px solid rgba(201,168,76,.2);}
+.srv-lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-mid);flex-shrink:0;}
+.sbtn{width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);
+  background:transparent;color:var(--gold);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;line-height:1;}
+.sbtn:hover{background:var(--gold);color:var(--navy);}
+.srv-n{font-family:'Cinzel',serif;font-size:16px;color:var(--navy);min-width:18px;text-align:center;}
+.srv-note{font-size:9px;color:rgba(100,100,150,.7);letter-spacing:.5px;margin-left:4px;}
+
+/* Two col */
+.r-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;}
+.col-h{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(201,168,76,.25);}
+.ing-list{list-style:none;}
+.ing-list li{padding:3px 0;font-size:10.5px;color:var(--text-mid);
+  border-bottom:1px solid rgba(0,0,0,.04);display:flex;align-items:flex-start;gap:5px;line-height:1.5;}
+.ing-list li::before{content:'◆';font-size:5.5px;color:var(--gold);margin-top:4px;flex-shrink:0;}
+.ia{font-weight:600;color:var(--navy);min-width:54px;flex-shrink:0;font-size:10.5px;}
+
+.step{display:flex;gap:8px;margin-bottom:9px;align-items:flex-start;}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--gold);
+  font-family:'Cinzel',serif;font-size:9px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;}
+.step p{font-size:10.5px;color:var(--text-mid);line-height:1.7;}
+
+/* Nutrition */
+.nut-row{display:flex;gap:6px;margin-top:12px;padding-top:10px;
+  border-top:1px solid rgba(201,168,76,.2);flex-wrap:wrap;}
+.np{flex:1;min-width:52px;text-align:center;padding:6px 4px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+  border-radius:7px;border:1px solid rgba(201,168,76,.2);}
+.nv{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);display:block;}
+.nl{font-size:7.5px;letter-spacing:1px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:2px;}
+
+/* ESG */
+.esg-row{margin-top:8px;padding:8px 10px;
+  background:linear-gradient(135deg,rgba(46,120,60,.12),rgba(30,90,45,.06));
+  border:1px solid rgba(80,180,100,.2);border-radius:7px;
+  display:flex;align-items:flex-start;gap:8px;}
+.esg-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.esg-text{font-size:9.5px;color:rgba(20,80,30,.9);line-height:1.7;}
+.esg-text strong{color:#2e6e38;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1px;text-transform:uppercase;}
+
+/* Tip */
+.tip{margin-top:8px;padding:8px 12px;
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));
+  border-left:3px solid var(--gold);border-radius:0 6px 6px 0;
+  font-size:10px;color:var(--text-mid);line-height:1.7;}
+.tip strong{color:var(--navy);font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;}
+
+/* Cuisine stripes */
+.cI{border-top:3px solid #ff8c42;}.cC{border-top:3px solid #e8545a;}
+.cIt{border-top:3px solid #6bc16b;}.cM{border-top:3px solid #f5c542;}
+.cT{border-top:3px solid #8b5cf6;}.cJ{border-top:3px solid #ec6fbb;}
+.cMed{border-top:3px solid #3bbddf;}
+
+/* Inner pages */
+.inner-pg{padding:26px 22px 30px;height:100%;overflow-y:auto;}
+.inner-pg.dark{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 100%);}
+.inner-pg.light{background:var(--cream);}
+.ip-sub{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
+.ip-h{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;margin-bottom:16px;}
+.ip-h.dh{color:#fff;}.ip-h.lh{color:var(--navy);}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.wc{border:1px solid rgba(201,168,76,.2);border-radius:9px;padding:13px 12px;}
+.wc.dk{background:rgba(255,255,255,.05);}
+.wc.lt{background:rgba(10,22,40,.04);border-color:rgba(201,168,76,.3);}
+.wc .wi{font-size:20px;margin-bottom:7px;}
+.wc h4{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.wc p{font-size:10.5px;line-height:1.7;}
+.wc p.dp{color:rgba(255,255,255,.6);}
+.wc p.lp{color:var(--text-mid);}
+.glos-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.gi{border-left:3px solid var(--gold);padding:7px 10px;}
+.gi dt{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:1px;color:var(--navy);font-weight:600;}
+.gi dd{font-size:9.5px;color:var(--text-mid);line-height:1.6;margin-top:2px;}
+.disc-p{font-size:10.5px;color:rgba(255,255,255,.5);line-height:1.9;margin-bottom:12px;}
+.disc-p strong{color:var(--gold-light);}
+
+/* Closing */
+.closing{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 50%,#0e1a30 100%);
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:30px 28px;position:relative;overflow:hidden;}
+.closing::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(201,168,76,.07),transparent 70%);}
+.cl-logo{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;
+  font-size:28px;color:var(--navy);box-shadow:0 0 50px rgba(201,168,76,.35);
+  position:relative;z-index:1;margin-bottom:18px;}
+.cl-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,3vw,22px);
+  color:#fff;line-height:1.4;max-width:420px;margin-bottom:6px;position:relative;z-index:1;}
+.cl-attr{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1;}
+.cl-div{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 18px;position:relative;z-index:1;}
+.cl-ded{font-size:10.5px;color:rgba(255,255,255,.5);line-height:1.9;
+  max-width:380px;margin-bottom:20px;position:relative;z-index:1;}
+.cl-heart{font-size:24px;position:relative;z-index:1;margin-bottom:8px;}
+.cl-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);
+  position:relative;z-index:1;margin-bottom:3px;}
+.cl-role{font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,.4);
+  text-transform:uppercase;position:relative;z-index:1;margin-bottom:14px;line-height:1.8;}
+.yt-btn{display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#c00,#ff4444);color:#fff;
+  padding:7px 18px;border-radius:24px;text-decoration:none;
+  font-family:'Josefin Sans',sans-serif;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:14px;position:relative;z-index:1;
+  box-shadow:0 4px 16px rgba(200,0,0,.3);transition:transform .2s;}
+.yt-btn:hover{transform:scale(1.05);}
+.cl-year{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;
+  color:rgba(201,168,76,.4);position:relative;z-index:1;}
+
+/* Mobile */
+@media(max-width:600px){
+  .r-grid{grid-template-columns:1fr;}
+  .wg,.glos-g{grid-template-columns:1fr;}
+  #left-page{display:none;}
+  #right-page{width:100%;border-radius:12px;}
+  .spine{display:none;}
+  #cover-spread{border-radius:12px;}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="top-logo">BAS</div>
+  <div class="top-title">Fusion Wellness Kitchen · 36 Recipes</div>
+  <div class="top-btns">
+    <button class="tbtn" onclick="toggleSearch()">🔍 Search</button>
+    <button class="tbtn" id="dtoggle" onclick="toggleDrawer()">☰ Navigate</button>
+    <button class="tbtn" onclick="goFirst()">⬆ First</button>
+    <button class="tbtn" onclick="goLast()">⬇ Last</button>
+  </div>
+</div>
+<div id="pbar"><div id="pfill"></div></div>
+
+<div id="search-ov">
+  <button id="s-close" onclick="toggleSearch()">✕</button>
+  <input id="s-input" type="text" placeholder="Search recipe, cuisine, ingredient…" oninput="doSearch(this.value)">
+  <div id="s-results"></div>
+</div>
+
+<div id="dov" onclick="toggleDrawer()"></div>
+<div id="drawer">
+  <h3>Contents</h3>
+  <div class="d-item" onclick="jumpTo(0)"><span class="d-dot" style="background:#c9a84c"></span>Cover</div>
+  <div class="d-item" onclick="jumpTo(2)"><span class="d-dot" style="background:#6bc16b"></span>Wellness Philosophy</div>
+  <h3>🇮🇳 Indian Fusion · 1–6</h3>
+  <div class="d-item" onclick="jumpTo(4)"><span class="d-dot" style="background:#ff8c42"></span>1. Indo-Thai Turmeric Noodle Bowl</div>
+  <div class="d-item" onclick="jumpTo(6)"><span class="d-dot" style="background:#ff8c42"></span>2. Palak-Pesto Quinoa Risotto</div>
+  <div class="d-item" onclick="jumpTo(8)"><span class="d-dot" style="background:#ff8c42"></span>3. Masala Hummus Flatbread</div>
+  <div class="d-item" onclick="jumpTo(10)"><span class="d-dot" style="background:#ff8c42"></span>4. Rajma-Falafel Tacos</div>
+  <div class="d-item" onclick="jumpTo(12)"><span class="d-dot" style="background:#ff8c42"></span>5. Mango Lassi Panna Cotta</div>
+  <div class="d-item" onclick="jumpTo(14)"><span class="d-dot" style="background:#ff8c42"></span>6. Dal Makhani Pasta</div>
+  <h3>🇨🇳 Chinese Fusion · 7–12</h3>
+  <div class="d-item" onclick="jumpTo(16)"><span class="d-dot" style="background:#e8545a"></span>7. Szechuan Cauliflower Stir-Fry</div>
+  <div class="d-item" onclick="jumpTo(18)"><span class="d-dot" style="background:#e8545a"></span>8. Dim Sum Quinoa Dumplings</div>
+  <div class="d-item" onclick="jumpTo(20)"><span class="d-dot" style="background:#e8545a"></span>9. Hakka Zoodles</div>
+  <div class="d-item" onclick="jumpTo(22)"><span class="d-dot" style="background:#e8545a"></span>10. Five-Spice Tofu Lettuce Cups</div>
+  <div class="d-item" onclick="jumpTo(24)"><span class="d-dot" style="background:#e8545a"></span>11. Wok-Fried Brown Rice Bowl</div>
+  <div class="d-item" onclick="jumpTo(26)"><span class="d-dot" style="background:#e8545a"></span>12. Ginger Edamame Soup</div>
+  <h3>🇮🇹 Italian Fusion · 13–18</h3>
+  <div class="d-item" onclick="jumpTo(28)"><span class="d-dot" style="background:#6bc16b"></span>13. Zucchini Lasagne Rolls</div>
+  <div class="d-item" onclick="jumpTo(30)"><span class="d-dot" style="background:#6bc16b"></span>14. Spiced Lentil Arrabbiata</div>
+  <div class="d-item" onclick="jumpTo(32)"><span class="d-dot" style="background:#6bc16b"></span>15. Beetroot Caprese Stack</div>
+  <div class="d-item" onclick="jumpTo(34)"><span class="d-dot" style="background:#6bc16b"></span>16. Millet Mushroom Risotto</div>
+  <div class="d-item" onclick="jumpTo(36)"><span class="d-dot" style="background:#6bc16b"></span>17. Indian Minestrone</div>
+  <div class="d-item" onclick="jumpTo(38)"><span class="d-dot" style="background:#6bc16b"></span>18. Chickpea Bruschetta</div>
+  <h3>🌮 Mexican Fusion · 19–24</h3>
+  <div class="d-item" onclick="jumpTo(40)"><span class="d-dot" style="background:#f5c542"></span>19. Tandoori Jackfruit Tacos</div>
+  <div class="d-item" onclick="jumpTo(42)"><span class="d-dot" style="background:#f5c542"></span>20. Avocado Paneer Quesadilla</div>
+  <div class="d-item" onclick="jumpTo(44)"><span class="d-dot" style="background:#f5c542"></span>21. Black Bean Mole Bowls</div>
+  <div class="d-item" onclick="jumpTo(46)"><span class="d-dot" style="background:#f5c542"></span>22. Corn &amp; Kale Enchiladas</div>
+  <div class="d-item" onclick="jumpTo(48)"><span class="d-dot" style="background:#f5c542"></span>23. Pico de Gallo Chaat</div>
+  <div class="d-item" onclick="jumpTo(50)"><span class="d-dot" style="background:#f5c542"></span>24. Chilli-Lime Roasted Veggie Bowl</div>
+  <h3>🇹🇭 Thai Fusion · 25–28</h3>
+  <div class="d-item" onclick="jumpTo(52)"><span class="d-dot" style="background:#8b5cf6"></span>25. Thai Green Curry Khichdi</div>
+  <div class="d-item" onclick="jumpTo(54)"><span class="d-dot" style="background:#8b5cf6"></span>26. Peanut Soba Noodle Salad</div>
+  <div class="d-item" onclick="jumpTo(56)"><span class="d-dot" style="background:#8b5cf6"></span>27. Lemongrass Tofu Skewers</div>
+  <div class="d-item" onclick="jumpTo(58)"><span class="d-dot" style="background:#8b5cf6"></span>28. Thai Papaya &amp; Pomegranate Bowl</div>
+  <h3>🇯🇵 Japanese Fusion · 29–30</h3>
+  <div class="d-item" onclick="jumpTo(60)"><span class="d-dot" style="background:#ec6fbb"></span>29. Miso Broccoli Ramen</div>
+  <div class="d-item" onclick="jumpTo(62)"><span class="d-dot" style="background:#ec6fbb"></span>30. Edamame Avocado Sushi Bowl</div>
+  <h3>🌿 Mediterranean · 31–36</h3>
+  <div class="d-item" onclick="jumpTo(64)"><span class="d-dot" style="background:#3bbddf"></span>31. Za'atar Cauliflower Steak</div>
+  <div class="d-item" onclick="jumpTo(66)"><span class="d-dot" style="background:#3bbddf"></span>32. Shakshuka with Moong</div>
+  <div class="d-item" onclick="jumpTo(68)"><span class="d-dot" style="background:#3bbddf"></span>33. Tabbouleh Masala Salad</div>
+  <div class="d-item" onclick="jumpTo(70)"><span class="d-dot" style="background:#3bbddf"></span>34. Greek Spinach Moussaka</div>
+  <div class="d-item" onclick="jumpTo(72)"><span class="d-dot" style="background:#3bbddf"></span>35. Harissa Lentil Stuffed Peppers</div>
+  <div class="d-item" onclick="jumpTo(74)"><span class="d-dot" style="background:#3bbddf"></span>36. Falafel Burrito Bowl</div>
+  <h3>Reference</h3>
+  <div class="d-item" onclick="jumpTo(76)"><span class="d-dot" style="background:#c9a84c"></span>Wellness Tips</div>
+  <div class="d-item" onclick="jumpTo(78)"><span class="d-dot" style="background:#c9a84c"></span>Glossary</div>
+  <div class="d-item" onclick="jumpTo(80)"><span class="d-dot" style="background:#c9a84c"></span>Disclaimers</div>
+  <div class="d-item" onclick="jumpTo(82)"><span class="d-dot" style="background:#c9a84c"></span>Closing — With Love</div>
+</div>
+
+<button class="nav-arrow" id="prev-btn" onclick="flipPage(-1)">‹</button>
+<button class="nav-arrow" id="next-btn" onclick="flipPage(1)">›</button>
+
+<div id="stage">
+  <div id="book">
+    <div class="p-wrap">
+      <div id="left-page"><div class="page-scroller" id="left-scroller"></div></div>
+      <div class="spine"></div>
+      <div id="right-page"><div class="page-scroller" id="right-scroller"></div></div>
+    </div>
+    <!-- Cover full spread overlay — shown only on page 0 -->
+    <div id="cover-spread"></div>
+    <div id="flip-layer"></div>
+    <div class="book-shadow"></div>
+  </div>
+</div>
+<div class="page-counter" id="page-counter"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// INGREDIENT SCALING SYSTEM
+// Each ingredient: [qty, unit, name, scalable]
+// qty=null means non-scalable (e.g. "to taste","handful","garnish")
+// ═══════════════════════════════════════════
+// Helper: convert fraction strings to decimal numbers
+function parseFrac(s){
+  if(s===null||s===undefined) return null;
+  s = String(s).trim();
+  // Handle unicode fractions
+  const uni = {'½':0.5,'¼':0.25,'¾':0.75,'⅓':0.333,'⅔':0.667,'⅛':0.125,'⅜':0.375};
+  let v = 0, parts = s.split(' ');
+  for(let p of parts){
+    if(uni[p]) v += uni[p];
+    else if(p.includes('/')){let[a,b]=p.split('/');v+=parseFloat(a)/parseFloat(b);}
+    else if(!isNaN(parseFloat(p))) v += parseFloat(p);
+  }
+  return v || null;
+}
+
+// Format number back nicely
+function fmtNum(n){
+  if(n===null||n===undefined||isNaN(n)) return null;
+  if(n<=0) return null;
+  // Common fractions
+  const fracs = [[0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.375,'⅜'],[0.5,'½'],[0.667,'⅔'],[0.75,'¾']];
+  const whole = Math.floor(n);
+  const rem = Math.round((n - whole)*24)/24; // quantise to 24ths
+  let fracStr = '';
+  let best = null, bestDiff = 999;
+  for(let [fv,fs] of fracs){ if(Math.abs(rem-fv)<bestDiff){bestDiff=Math.abs(rem-fv);best=[fv,fs];} }
+  if(bestDiff < 0.06) fracStr = best[1];
+  else if(rem > 0.08) fracStr = Math.round(rem*4)/4+''; // fallback decimal
+
+  if(whole === 0) return fracStr || '<1';
+  if(!fracStr) return whole+'';
+  return whole+' '+fracStr;
+}
+
+// Format quantity with unit
+function fmtQty(baseQty, unit, ratio){
+  if(baseQty === null) return null; // non-scalable
+  const scaled = baseQty * ratio;
+  const num = fmtNum(scaled);
+  if(!num) return null;
+  return unit ? num+' '+unit : num;
+}
+
+// ═══════════════════════════════════════════
+// RECIPES DATA
+// ings: [baseQty (number or null), unit (string or ''), name, scalable=true]
+// null qty = non-scalable (garnish, to taste, etc.)
+// ═══════════════════════════════════════════
+const R = [
+ {id:'r1',n:'Indo-Thai Turmeric Noodle Bowl',c:'Indo-Thai Fusion',stripe:'cI',
+  sub:'Golden broth meets lemongrass warmth',
+  bSrv:2,kcal:310,prot:9,fat:8,carbs:52,oil:'1 tsp',
+  esg:'~0.38 kg CO₂e per serving (vs ~2.1 kg for meat equivalent). Offset: plant 1 tulsi seedling or donate ₹8 to a reforestation drive.',
+  tip:'Add a pinch of black pepper to activate curcumin absorption from turmeric — a science-backed flavour hack.',
+  tags:'turmeric noodle lemongrass coconut vegan brown rice',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Fibre',cls:'bb'},{t:'Anti-Inflammatory',cls:'ba'}],
+  ings:[
+    [100,'g','brown rice noodles'],
+    [1,'tsp','cold-pressed coconut oil'],
+    [2,'stalks','lemongrass, bruised'],
+    [1,'tbsp','fresh turmeric, grated'],
+    [1,'tsp','cumin seeds'],
+    [200,'ml','light coconut milk'],
+    [400,'ml','vegetable broth'],
+    [1,'cup','mixed veggies (bok choy, carrot, mushroom)'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tbsp','lime juice'],
+    [null,'','Fresh coriander & Thai basil to garnish'],
+  ],
+  steps:['Cook noodles per packet. Drain and set aside in cold water.','Heat coconut oil in a deep pan. Add cumin seeds and lemongrass; sauté 1 min until aromatic.','Add grated turmeric, stir 30 sec. Pour in broth and bring to a gentle simmer.','Add vegetables. Simmer 5 mins until vibrant. Stir in coconut milk.','Season with pink salt and lime juice. Remove lemongrass stalks.','Divide noodles into bowls, ladle broth and vegetables over. Garnish with herbs.']},
+
+ {id:'r2',n:'Palak-Pesto Quinoa Risotto',c:'Indo-Italian Fusion',stripe:'cI',
+  sub:'Creamy Italian technique meets Indian spinach',
+  bSrv:2,kcal:340,prot:18,fat:11,carbs:42,oil:'1 tsp',
+  esg:'~0.44 kg CO₂e per serving. Offset: compost vegetable scraps or water 2 plants daily for a week.',
+  tip:'Toast quinoa in a dry pan 2 mins before cooking — it develops a nutty, popcorn-like aroma.',
+  tags:'spinach pesto quinoa paneer iron protein',
+  badges:[{t:'High Protein',cls:'bg'},{t:'Iron-Rich',cls:'bb'},{t:'Vegetarian',cls:'ba'}],
+  ings:[
+    [0.75,'cup','quinoa, rinsed'],
+    [2,'cups','baby spinach (palak)'],
+    [0.25,'cup','fresh basil leaves'],
+    [2,'tbsp','walnuts'],
+    [1,'clove','garlic'],
+    [1,'tsp','extra virgin olive oil'],
+    [0.5,'tsp','cumin powder'],
+    [0.25,'tsp','garam masala'],
+    [3,'tbsp','low-fat paneer, crumbled'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tbsp','lemon juice'],
+  ],
+  steps:['Cook quinoa in 1½ cups water with pink salt for 15 mins until fluffy.','Blend spinach, basil, walnuts, garlic, cumin, lemon juice + 2 tbsp water into smooth pesto.','Heat olive oil in pan. Add cooked quinoa and toss.','Fold in palak-pesto, garam masala and crumbled paneer. Stir 2 mins on low heat.','Plate and top with extra basil and a thin drizzle of olive oil.']},
+
+ {id:'r3',n:'Masala Hummus Flatbread',c:'Indo-Lebanese Fusion',stripe:'cI',
+  sub:'Spiced chickpea meets warm chappati',
+  bSrv:4,kcal:285,prot:12,fat:9,carbs:38,oil:'1 tsp',
+  esg:'~0.30 kg CO₂e per serving. Chickpeas are nitrogen-fixing legumes that enrich soil naturally.',
+  tip:'Add a pinch of asafoetida (hing) to the hummus for authentic Indian depth without extra calories.',
+  tags:'hummus chickpea masala flatbread pomegranate vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Fibre',cls:'bb'}],
+  ings:[
+    [1,'cup','boiled chickpeas'],
+    [2,'tbsp','tahini (sesame paste)'],
+    [1,'tbsp','lemon juice'],
+    [0.5,'tsp','cumin powder'],
+    [0.25,'tsp','chaat masala'],
+    [0.25,'tsp','smoked paprika'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tsp','cold-pressed olive oil'],
+    [4,'','whole-wheat mini flatbreads'],
+    [null,'','Pomegranate seeds, cucumber, mint to top'],
+  ],
+  steps:['Blend chickpeas, tahini, lemon, cumin, pink salt and 3 tbsp cold water until ultra-smooth.','Warm flatbreads on a dry tawa 30 sec each side.','Spread generous hummus layer on each flatbread.','Top with pomegranate seeds, cucumber, mint, chaat masala and paprika.','Drizzle olive oil. Serve immediately.']},
+
+ {id:'r4',n:'Rajma-Falafel Tacos',c:'Indo-Mexican Fusion',stripe:'cI',
+  sub:'Red kidney bean meets Middle Eastern crunch in a Mexican shell',
+  bSrv:2,kcal:355,prot:15,fat:10,carbs:50,oil:'1 tsp',
+  esg:'~0.42 kg CO₂e per serving. Rajma is a legume that fixes atmospheric nitrogen — growing it reduces fertiliser need.',
+  tip:'Air-frying eliminates deep-frying entirely — all the crunch with only a brushing of oil.',
+  tags:'rajma falafel tacos avocado kidney beans vegan corn tortilla',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'High Fibre',cls:'ba'}],
+  ings:[
+    [1,'cup','boiled rajma (red kidney beans)'],
+    [0.25,'cup','chickpea flour (besan)'],
+    [1,'tsp','cumin seeds'],
+    [0.5,'tsp','coriander powder'],
+    [0.25,'tsp','red chilli flakes'],
+    [1,'tsp','avocado oil (for brushing)'],
+    [4,'','small corn tortillas'],
+    [0.5,'','avocado, sliced'],
+    [0.25,'cup','fresh salsa (tomato, onion, lime)'],
+    [0.5,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Mash rajma coarsely. Mix with besan, cumin, coriander, chilli flakes and pink salt. Form small patties.','Brush patties lightly with avocado oil. Air-fry or bake at 200°C for 15 mins, flipping once.','Warm tortillas on a dry pan.','Layer each tortilla with avocado, 2 falafel patties, and fresh salsa. Serve with a lime wedge.']},
+
+ {id:'r5',n:'Mango Lassi Panna Cotta',c:'Indo-Italian Fusion',stripe:'cI',
+  sub:'Indian yoghurt drink reborn as silky Italian dessert',
+  bSrv:4,kcal:165,prot:8,fat:4,carbs:24,oil:'0',
+  esg:'~0.28 kg CO₂e per serving — zero cooking oil. Compost mango peels: they make excellent garden fertiliser.',
+  tip:'Add a drop of rose water to the base for a subtle Mughal-inspired floral note.',
+  tags:'mango lassi panna cotta dessert cardamom saffron pistachio no refined sugar',
+  badges:[{t:'Probiotic',cls:'bb'},{t:'No Refined Sugar',cls:'ba'},{t:'Vegetarian',cls:'bg'}],
+  ings:[
+    [300,'ml','low-fat Greek yoghurt'],
+    [150,'ml','light coconut milk'],
+    [1,'tsp','agar-agar powder'],
+    [2,'tbsp','raw honey or date syrup'],
+    [0.5,'tsp','cardamom powder'],
+    [1,'','ripe mango, puréed'],
+    [null,'','Pinch of pink Himalayan salt'],
+    [null,'','Saffron strands & pistachio slivers to garnish'],
+  ],
+  steps:['Dissolve agar-agar in 50ml warm water. Heat coconut milk, stir in agar-agar and honey. Simmer 2 mins.','Remove from heat, cool to room temp. Whisk in Greek yoghurt, cardamom and pink salt.','Pour into glasses. Refrigerate 2 hours until set.','Top with mango purée, saffron strands and pistachio. Serve chilled.']},
+
+ {id:'r6',n:'Dal Makhani Pasta',c:'Indo-Italian Fusion',stripe:'cI',
+  sub:'Slow-simmered Indian lentil sauce on whole-wheat pasta',
+  bSrv:2,kcal:420,prot:22,fat:7,carbs:65,oil:'1 tsp',
+  esg:'~0.52 kg CO₂e per serving. Black lentils are one of the most carbon-efficient protein sources on the planet.',
+  tip:'Yoghurt replaces heavy cream perfectly — add off the heat always to prevent curdling.',
+  tags:'dal lentil pasta urad rajma whole wheat protein',
+  badges:[{t:'High Protein',cls:'bg'},{t:'Iron-Rich',cls:'bb'},{t:'Comfort Makeover',cls:'ba'}],
+  ings:[
+    [0.5,'cup','whole black lentils (urad dal), soaked overnight'],
+    [2,'tbsp','boiled rajma'],
+    [1,'tsp','cold-pressed ghee (minimal)'],
+    [0.5,'tsp','cumin seeds'],
+    [1,'','tomato, puréed'],
+    [1,'tsp','ginger-garlic paste'],
+    [0.25,'tsp','garam masala'],
+    [3,'tbsp','low-fat yoghurt (instead of cream)'],
+    [140,'g','whole-wheat penne'],
+    [0.5,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Pressure cook urad dal and rajma with pink salt for 20 mins. Mash lightly.','Heat ghee. Add cumin, then ginger-garlic paste. Sauté until golden.','Add tomato purée and garam masala. Cook 4 mins.','Add mashed dal, stir well. Simmer 10 mins. Stir in yoghurt off heat.','Cook pasta al dente. Toss with dal sauce. Serve with fresh coriander.']},
+
+ // CHINESE
+ {id:'r7',n:'Szechuan Cauliflower Stir-Fry',c:'Chinese Fusion',stripe:'cC',
+  sub:'Tongue-tingling Szechuan pepper meets sweet cauli florets',
+  bSrv:2,kcal:185,prot:7,fat:6,carbs:24,oil:'1 tsp',
+  esg:'~0.22 kg CO₂e per serving. Cauliflower is a low-water, low-emission crop.',
+  tip:'Dry the blanched cauliflower completely — moisture destroys the char and creates steam.',
+  tags:'szechuan cauliflower stir fry sesame vegan low carb',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Low Carb',cls:'bb'},{t:'Metabolism Boost',cls:'ba'}],
+  ings:[
+    [1,'small','cauliflower, cut into florets'],
+    [1,'tsp','sesame oil'],
+    [1,'tsp','Szechuan peppercorns, crushed'],
+    [3,'cloves','garlic, minced'],
+    [1,'inch','ginger, julienned'],
+    [2,'tbsp','low-sodium tamari sauce'],
+    [1,'tsp','rice vinegar'],
+    [1,'tsp','coconut sugar'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tbsp','spring onions, sliced'],
+    [1,'tsp','sesame seeds'],
+  ],
+  steps:['Blanch cauliflower 2 mins. Drain and pat completely dry.','Heat sesame oil in wok over very high heat. Add Szechuan peppercorns, stir 30 sec.','Add garlic and ginger. Stir-fry 1 min. Add cauliflower; toss aggressively 3–4 mins.','Mix tamari, vinegar and coconut sugar. Pour over, toss and cook 2 more mins.','Garnish with spring onions and sesame seeds. Serve over brown rice.']},
+
+ {id:'r8',n:'Dim Sum Quinoa Dumplings',c:'Chinese Fusion',stripe:'cC',
+  sub:'Steamed delicate wrappers with protein-packed quinoa fill',
+  bSrv:3,kcal:220,prot:11,fat:4,carbs:35,oil:'0.5 tsp',
+  esg:'~0.31 kg CO₂e per serving. Steaming uses less energy than frying. Shiitake mushrooms sequester carbon as they grow.',
+  tip:'Line steamer with parchment or cabbage leaves to prevent sticking without any extra oil.',
+  tags:'dim sum dumplings quinoa mushroom edamame steamed vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'Zero Fry',cls:'ba'}],
+  ings:[
+    [1,'cup','cooked tricolour quinoa'],
+    [0.5,'cup','shiitake mushrooms, finely chopped'],
+    [0.25,'cup','carrot, grated'],
+    [2,'tbsp','edamame, mashed'],
+    [1,'tsp','ginger, grated'],
+    [1,'tbsp','tamari sauce'],
+    [0.5,'tsp','sesame oil'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [12,'','rice paper wrappers'],
+    [null,'','Tamari + rice vinegar + chilli flakes (dip)'],
+  ],
+  steps:['Mix quinoa, mushrooms, carrot, edamame, ginger, tamari and sesame oil. Season with pink salt.','Soften rice paper in warm water. Lay flat, place 2 tbsp filling in centre.','Fold sides over filling and roll tightly. Repeat for all 12.','Steam in bamboo steamer for 8 mins. Serve immediately with dipping sauce.']},
+
+ {id:'r9',n:'Indo-Chinese Hakka Zoodles',c:'Indo-Chinese Fusion',stripe:'cC',
+  sub:'Zucchini noodles in a desi-Chinese sauce symphony',
+  bSrv:2,kcal:145,prot:5,fat:5,carbs:18,oil:'1 tsp',
+  esg:'~0.18 kg CO₂e per serving — no grain cooking required.',
+  tip:'The pre-salting and squeezing step is essential — without it, watery zoodles turn the dish into soup.',
+  tags:'zucchini noodles hakka indo chinese vegan low carb',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Low Carb',cls:'bb'},{t:'Gut-Friendly',cls:'ba'}],
+  ings:[
+    [2,'large','zucchini, spiralised'],
+    [0.5,'cup','cabbage, shredded'],
+    [0.25,'cup','capsicum, julienned'],
+    [1,'tsp','sesame oil'],
+    [1,'tbsp','tamari sauce'],
+    [1,'tsp','apple cider vinegar'],
+    [0.5,'tsp','chilli sauce (no sugar)'],
+    [0.25,'tsp','white pepper'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Spring onions & sesame seeds to garnish'],
+  ],
+  steps:['Salt the zoodles, rest 10 mins, then squeeze out moisture with a clean cloth.','Heat sesame oil in wok over high heat. Stir-fry cabbage and capsicum 2 mins.','Add zoodles, tamari, vinegar, chilli sauce, white pepper. Toss vigorously 2 mins.','Plate and garnish. Serve immediately.']},
+
+ {id:'r10',n:'Five-Spice Tofu Lettuce Cups',c:'Chinese Fusion',stripe:'cC',
+  sub:'Aromatic tofu crumbles nestled in cool butter lettuce',
+  bSrv:2,kcal:210,prot:16,fat:9,carbs:14,oil:'1 tsp',
+  esg:'~0.29 kg CO₂e per serving. Tofu has 6× lower carbon footprint than chicken and 18× lower than beef.',
+  tip:'Press tofu between towels under a heavy pan for 20 mins — better moisture removal = crispier results.',
+  tags:'tofu five spice lettuce cups water chestnuts vegan high protein',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'Low Cal',cls:'ba'}],
+  ings:[
+    [200,'g','firm tofu, pressed and crumbled'],
+    [1,'tsp','sesame oil'],
+    [0.5,'tsp','five-spice powder'],
+    [1,'tbsp','tamari sauce'],
+    [0.5,'cup','water chestnuts, chopped'],
+    [0.25,'cup','corn kernels'],
+    [1,'tsp','rice vinegar'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [8,'leaves','butter lettuce'],
+    [null,'','Crushed peanuts & chilli threads to garnish'],
+  ],
+  steps:['Heat sesame oil in wok. Add crumbled tofu, press flat — let brown 3 mins without stirring.','Stir in five-spice powder and tamari. Toss and cook 2 more mins.','Add water chestnuts, corn and rice vinegar. Stir-fry 1 min. Season with pink salt.','Spoon into lettuce cups. Top with crushed peanuts and chilli threads.']},
+
+ {id:'r11',n:'Wok-Fried Brown Rice Bowl',c:'Chinese Fusion',stripe:'cC',
+  sub:'Classic fried rice — whole grain, zero guilt',
+  bSrv:2,kcal:290,prot:9,fat:6,carbs:50,oil:'1 tsp',
+  esg:'~0.41 kg CO₂e per serving. Brown rice retains the bran layer, meaning less processing energy than white rice.',
+  tip:'Always use cold, day-old rice — fresh rice is too moist and clumps instead of giving toasty grains.',
+  tags:'fried rice brown rice wok edamame peas carrot vegan whole grain',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Whole Grain',cls:'bb'}],
+  ings:[
+    [1.5,'cups','cooked brown rice (day-old, cold)'],
+    [1,'tsp','sesame oil'],
+    [0.25,'cup each','peas, carrot, edamame'],
+    [2,'cloves','garlic, minced'],
+    [0.5,'tsp','ginger, grated'],
+    [2,'tbsp','tamari sauce'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [2,'tbsp','spring onions, sliced'],
+    [1,'tsp','sesame seeds'],
+  ],
+  steps:['Heat sesame oil in wok on very high heat until smoking lightly. Add garlic and ginger — 30 sec.','Add all vegetables. Stir-fry 2 mins on high heat.','Break cold rice apart and add to wok. Press flat, let sit undisturbed 1 min. Then toss vigorously.','Splash tamari around edges of wok, toss well. Season with pink salt. Garnish and serve.']},
+
+ {id:'r12',n:'Steamed Ginger Edamame Soup',c:'Chinese Fusion',stripe:'cC',
+  sub:'A clear, cleansing broth rich in plant protein',
+  bSrv:2,kcal:140,prot:12,fat:4,carbs:12,oil:'0.5 tsp',
+  esg:'~0.19 kg CO₂e per serving. Edamame (young soya) is among the most protein-dense low-emission foods available.',
+  tip:'This soup works as a light starter before any heavier main — it gently primes digestive enzymes.',
+  tags:'edamame soup ginger detox spinach broth vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Anti-Inflammatory',cls:'bb'},{t:'Detox',cls:'ba'}],
+  ings:[
+    [1,'cup','shelled edamame'],
+    [600,'ml','clear vegetable broth'],
+    [1,'inch','ginger, sliced'],
+    [2,'stalks','spring onion'],
+    [0.5,'tsp','sesame oil'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [0.25,'tsp','white pepper'],
+    [1,'tsp','tamari sauce'],
+    [1,'handful','baby spinach'],
+  ],
+  steps:['Bring broth to boil with ginger slices. Simmer 5 mins to infuse. Remove ginger.','Add edamame. Simmer 4 mins.','Add spinach, tamari, white pepper and pink salt. Stir until spinach just wilts.','Ladle into bowls. Drizzle sesame oil. Top with spring onions.']},
+
+ // ITALIAN
+ {id:'r13',n:'Zucchini Lasagne Rolls',c:'Italian Fusion',stripe:'cIt',
+  sub:'Ribbons of zucchini replace pasta sheets entirely',
+  bSrv:2,kcal:265,prot:18,fat:8,carbs:24,oil:'0.5 tsp',
+  esg:'~0.33 kg CO₂e per serving. No pasta means no wheat processing energy.',
+  tip:'Add a teaspoon of turmeric to the passata for a subtle Indo-Italian golden hue and anti-inflammatory bonus.',
+  tags:'zucchini lasagne rolls ricotta spinach gluten free low carb italian',
+  badges:[{t:'Gluten-Free',cls:'bg'},{t:'Low Carb',cls:'bb'},{t:'Protein-Rich',cls:'ba'}],
+  ings:[
+    [2,'large','zucchini, sliced lengthways thin'],
+    [0.5,'cup','low-fat ricotta cheese'],
+    [0.5,'cup','boiled spinach, chopped'],
+    [0.25,'tsp','nutmeg'],
+    [1,'cup','homemade tomato passata'],
+    [1,'tsp','dried oregano & basil'],
+    [2,'tbsp','part-skim mozzarella, grated'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [0.5,'tsp','olive oil (for pan)'],
+  ],
+  steps:['Grill zucchini ribbons on a dry grill pan 1 min per side until pliable.','Mix ricotta, spinach, nutmeg and pink salt into smooth filling.','Spread 1 tbsp filling on each ribbon and roll tightly. Stand rolls upright in lightly oiled dish.','Pour passata over rolls. Sprinkle with herbs and mozzarella. Bake at 190°C for 20 mins.']},
+
+ {id:'r14',n:'Spiced Lentil Arrabbiata',c:'Indo-Italian Fusion',stripe:'cIt',
+  sub:"Italy's angry sauce meets Indian red lentils",
+  bSrv:2,kcal:410,prot:20,fat:6,carbs:68,oil:'1 tsp',
+  esg:'~0.47 kg CO₂e per serving. Red lentils require no soaking and minimal cooking energy.',
+  tip:'Pasta water contains starch — it binds sauce to pasta far better than plain water.',
+  tags:'lentil arrabbiata pasta tomato spicy vegan whole wheat',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'High Fibre',cls:'ba'}],
+  ings:[
+    [0.5,'cup','red lentils (masoor dal), rinsed'],
+    [140,'g','whole-wheat spaghetti'],
+    [1,'tsp','olive oil'],
+    [3,'cloves','garlic, sliced'],
+    [1,'','dried red chilli, crushed'],
+    [0.5,'tsp','cumin powder'],
+    [400,'g','crushed tomatoes'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Fresh parsley & basil to serve'],
+  ],
+  steps:['Boil lentils in 1 cup water until just tender (10 mins). Drain and set aside.','Cook pasta al dente. Reserve ½ cup pasta water.','Heat olive oil. Sauté garlic and chilli until golden. Add cumin powder.','Add crushed tomatoes, pink salt. Simmer 8 mins. Stir in lentils and pasta water. Toss pasta in sauce. Serve with fresh herbs.']},
+
+ {id:'r15',n:'Beetroot Caprese Stack',c:'Italian Fusion',stripe:'cIt',
+  sub:'Roasted beet adds earthy sweetness to classic Caprese',
+  bSrv:2,kcal:195,prot:11,fat:10,carbs:16,oil:'1 tsp',
+  esg:'~0.36 kg CO₂e per serving. Beetroot is a deeply nutritious root vegetable that thrives with minimal water use.',
+  tip:'Roast beetroot wrapped in foil at 200°C for 45 mins — far sweeter than boiling and intensely vibrant.',
+  tags:'beetroot caprese mozzarella tomato basil antioxidant italian',
+  badges:[{t:'Vegetarian',cls:'bg'},{t:'Antioxidant-Rich',cls:'bb'}],
+  ings:[
+    [2,'medium','beetroots, roasted and sliced'],
+    [100,'g','fresh mozzarella, sliced'],
+    [2,'','ripe tomatoes, sliced'],
+    [1,'handful','fresh basil leaves'],
+    [1,'tsp','extra virgin olive oil'],
+    [1,'tbsp','balsamic glaze (no sugar added)'],
+    [0.25,'tsp','pink Himalayan salt'],
+    [null,'','Pinch of black pepper'],
+  ],
+  steps:['Layer beetroot, tomato and mozzarella slices alternately in a vertical stack on each plate.','Tuck fresh basil leaves between layers.','Drizzle with olive oil and balsamic glaze.','Season with pink salt and black pepper. Serve at room temperature.']},
+
+ {id:'r16',n:'Millet Mushroom Risotto',c:'Italian Fusion',stripe:'cIt',
+  sub:'Creamy risotto texture — entirely from ancient grain millet',
+  bSrv:2,kcal:360,prot:14,fat:7,carbs:60,oil:'1 tsp',
+  esg:'~0.40 kg CO₂e per serving. Millet is a drought-resistant crop requiring 70% less water than wheat.',
+  tip:'Nutritional yeast delivers savoury, cheesy depth without any dairy or extra fat.',
+  tags:'millet risotto mushroom vegan gluten free whole grain bajra',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Whole Grain',cls:'bb'},{t:'Gluten-Free',cls:'ba'}],
+  ings:[
+    [0.75,'cup','pearl millet (bajra)'],
+    [1,'cup','mixed mushrooms, sliced'],
+    [1,'tsp','olive oil'],
+    [2,'cloves','garlic, minced'],
+    [0.5,'','onion, finely diced'],
+    [500,'ml','warm vegetable broth'],
+    [0.25,'cup','nutritional yeast'],
+    [0.5,'tsp','dried thyme'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Fresh parsley & black pepper to serve'],
+  ],
+  steps:['Toast millet in a dry pan 2 mins. Set aside.','Heat olive oil. Sauté onion until translucent. Add garlic and mushrooms, cook 4 mins.','Add millet and stir to coat. Add warm broth one ladle at a time, stirring constantly until absorbed — about 20 mins.','Stir in nutritional yeast, thyme and pink salt. Serve topped with parsley and black pepper.']},
+
+ {id:'r17',n:'Indian-Inspired Minestrone',c:'Indo-Italian Fusion',stripe:'cIt',
+  sub:'Classic Italian vegetable soup with a cumin-coriander soul',
+  bSrv:4,kcal:220,prot:9,fat:3,carbs:38,oil:'1 tsp',
+  esg:'~0.26 kg CO₂e per serving. A soup of vegetables and legumes has one of the smallest food carbon footprints possible.',
+  tip:'Add pasta only in the last 12 mins to prevent it absorbing all the broth.',
+  tags:'minestrone soup cumin turmeric kidney beans vegan immunity',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Immunity Boost',cls:'bb'}],
+  ings:[
+    [1,'tsp','olive oil'],
+    [0.5,'tsp','cumin seeds'],
+    [0.25,'tsp','turmeric'],
+    [1,'cup','mixed vegetables (carrot, beans, celery, zucchini)'],
+    [0.25,'cup','boiled kidney beans'],
+    [0.25,'cup','small whole-wheat pasta'],
+    [800,'ml','vegetable broth'],
+    [1,'tsp','dried oregano'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Fresh basil & lemon to serve'],
+  ],
+  steps:['Heat olive oil in a pot. Splutter cumin seeds. Add turmeric and stir 10 sec.','Add all vegetables. Sauté 3 mins. Add broth and bring to boil.','Add pasta and kidney beans. Simmer 12 mins. Season with oregano, pink salt and lemon squeeze.','Serve hot with a sprig of basil.']},
+
+ {id:'r18',n:'Basil-Mint Chickpea Bruschetta',c:'Indo-Italian Fusion',stripe:'cIt',
+  sub:'Roman street snack meets chaat culture',
+  bSrv:4,kcal:245,prot:10,fat:5,carbs:38,oil:'1 tsp',
+  esg:'~0.28 kg CO₂e per serving. Sourdough uses natural fermentation — no commercial yeast energy needed.',
+  tip:'Chaat masala brings tangy umami depth that replaces the need for parmesan or extra oil.',
+  tags:'bruschetta chickpea basil mint chaat sourdough vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Fibre',cls:'bb'}],
+  ings:[
+    [0.5,'cup','boiled chickpeas, lightly mashed'],
+    [0.25,'cup','cherry tomatoes, quartered'],
+    [10,'leaves','fresh basil'],
+    [10,'leaves','fresh mint'],
+    [1,'tbsp','lemon juice'],
+    [0.5,'tsp','chaat masala'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [4,'slices','whole-grain sourdough'],
+    [1,'tsp','olive oil (for toasting)'],
+  ],
+  steps:['Mix chickpeas, tomatoes, basil, mint, lemon juice, chaat masala and pink salt. Rest 10 mins.','Brush sourdough slices lightly with olive oil. Grill or toast until golden and crisp.','Spoon chickpea mixture generously over each slice. Serve immediately.']},
+
+ // MEXICAN
+ {id:'r19',n:'Tandoori Jackfruit Tacos',c:'Indo-Mexican Fusion',stripe:'cM',
+  sub:'Smoky marinated jackfruit in corn tortilla — a vegan wonder',
+  bSrv:2,kcal:295,prot:8,fat:8,carbs:46,oil:'0 (baked)',
+  esg:'~0.34 kg CO₂e per serving. Jackfruit trees are long-lived carbon sinks — one of the most sustainable protein alternatives.',
+  tip:'Young jackfruit absorbs tandoori marinade better than almost any other vegetable.',
+  tags:'jackfruit tandoori tacos corn vegan avocado yoghurt marinade',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Fibre',cls:'bb'},{t:'Meat Substitute',cls:'ba'}],
+  ings:[
+    [1,'can','young green jackfruit in brine, drained & shredded'],
+    [3,'tbsp','low-fat yoghurt'],
+    [1,'tsp','tandoori masala'],
+    [0.5,'tsp','smoked paprika'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [4,'','small corn tortillas'],
+    [0.5,'','avocado, sliced'],
+    [0.25,'cup','red cabbage, shredded'],
+    [null,'','Fresh tomato, coriander & lime salsa'],
+  ],
+  steps:['Shred jackfruit. Marinate with yoghurt, tandoori masala, paprika and pink salt for 30 mins.','Grill or bake jackfruit at 200°C for 20 mins, turning once, until edges char beautifully.','Warm tortillas. Layer with cabbage, tandoori jackfruit, avocado and salsa.','Finish with a squeeze of lime and fresh coriander.']},
+
+ {id:'r20',n:'Avocado Paneer Quesadilla',c:'Indo-Mexican Fusion',stripe:'cM',
+  sub:'Indian cottage cheese meets Mexican tortilla magic',
+  bSrv:2,kcal:310,prot:14,fat:12,carbs:36,oil:'0.5 tsp',
+  esg:'~0.39 kg CO₂e per serving. Paneer has a far lower footprint than meat-based quesadilla fillings.',
+  tip:'Press the quesadilla gently with a spatula while cooking — even pressure ensures uniform crispness.',
+  tags:'avocado paneer quesadilla tortilla cumin coriander',
+  badges:[{t:'High Protein',cls:'bb'},{t:'Healthy Fats',cls:'ba'}],
+  ings:[
+    [80,'g','low-fat paneer, crumbled'],
+    [0.5,'','ripe avocado, mashed'],
+    [0.25,'tsp','cumin powder'],
+    [0.25,'tsp','coriander powder'],
+    [0.25,'tsp','chilli flakes'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tbsp','lime juice'],
+    [4,'','medium whole-wheat tortillas'],
+    [0.25,'tsp','oil to brush pan (minimal)'],
+  ],
+  steps:['Mix mashed avocado with lime juice, cumin, coriander, chilli and pink salt.','Spread avocado mixture over two tortillas. Scatter paneer over. Top with remaining tortillas.','Heat non-stick pan with minimal oil. Cook each quesadilla 2 mins per side until crisp and golden.','Cut into wedges. Serve with fresh salsa and lime.']},
+
+ {id:'r21',n:'Black Bean Mole Bowls',c:'Mexican Fusion',stripe:'cM',
+  sub:'Rich, complex mole sauce — naturally sweet with date paste',
+  bSrv:2,kcal:390,prot:16,fat:7,carbs:62,oil:'1 tsp',
+  esg:'~0.44 kg CO₂e per serving. Black beans fix atmospheric nitrogen, reducing need for synthetic fertilisers.',
+  tip:'Date paste replaces sugar in mole perfectly — adding sweetness plus iron and fibre.',
+  tags:'black bean mole bowl brown rice cocoa date paste vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'Complex Flavour',cls:'ba'}],
+  ings:[
+    [1,'cup','boiled black beans'],
+    [1,'tsp','avocado oil'],
+    [2,'','dried ancho chillies, soaked and blended'],
+    [1,'tbsp','unsweetened cocoa powder'],
+    [0.5,'tsp','cumin'],
+    [1,'tsp','date paste (natural sweetener)'],
+    [0.5,'tsp','cinnamon'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'cup','cooked brown rice'],
+    [null,'','Corn, coriander & lime to top'],
+  ],
+  steps:['Heat oil in saucepan. Add ancho chilli paste, cook 2 mins stirring.','Add cocoa, cumin, cinnamon, date paste, pink salt and 150ml water. Simmer 8 mins until thickened.','Add black beans, stir to coat. Simmer 5 more mins.','Serve over brown rice bowls topped with corn, coriander and lime.']},
+
+ {id:'r22',n:'Corn & Kale Enchiladas',c:'Mexican Fusion',stripe:'cM',
+  sub:'Baked tortilla rolls in smoky tomato sauce',
+  bSrv:4,kcal:295,prot:11,fat:7,carbs:48,oil:'0 (baked)',
+  esg:'~0.32 kg CO₂e per serving. Kale is one of the most nutrient-dense crops per square metre of farmland.',
+  tip:'Cashew cream is a perfect vegan substitute for sour cream — soak cashews 4 hours for smoothest blend.',
+  tags:'corn kale enchiladas baked black beans cashew cream vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Calcium-Rich',cls:'bb'}],
+  ings:[
+    [4,'','corn tortillas'],
+    [0.5,'cup','sweet corn kernels'],
+    [1,'cup','kale, blanched and chopped'],
+    [0.5,'cup','boiled black beans'],
+    [0.5,'tsp','smoked paprika'],
+    [1,'cup','tomato sauce with cumin'],
+    [2,'tbsp','cashew cream (soaked cashews blended)'],
+    [0.5,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Mix corn, kale, beans, paprika and pink salt for filling.','Warm tortillas. Fill each with 2 tbsp filling and roll tightly.','Lay seam-side down in a baking dish. Pour tomato sauce over. Drizzle cashew cream.','Bake at 185°C for 18 mins. Serve with fresh coriander and lime.']},
+
+ {id:'r23',n:'Pico de Gallo Chaat',c:'Indo-Mexican Fusion',stripe:'cM',
+  sub:'Indian street food meets Mexican fresh salsa',
+  bSrv:4,kcal:140,prot:6,fat:1,carbs:24,oil:'0',
+  esg:'~0.14 kg CO₂e per serving — zero cooking, zero oil. Possibly the lowest-emission recipe in this booklet.',
+  tip:'Pure flavour from acids, spices and fresh produce. Zero oil. Zero cooking. Maximum nutrition.',
+  tags:'pico salsa chaat chickpea pomegranate raw vegan no cook',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Raw · No Cook',cls:'bb'},{t:'Digestive Aid',cls:'ba'}],
+  ings:[
+    [2,'','ripe tomatoes, finely diced'],
+    [0.25,'','red onion, finely diced'],
+    [1,'','jalapeño or green chilli, minced'],
+    [0.5,'cup','boiled chickpeas'],
+    [0.5,'cup','pomegranate seeds'],
+    [1,'tbsp','lime juice'],
+    [0.5,'tsp','chaat masala'],
+    [0.5,'tsp','roasted cumin powder'],
+    [0.25,'tsp','pink Himalayan salt'],
+    [1,'handful','fresh coriander'],
+  ],
+  steps:['Combine tomatoes, onion, jalapeño, chickpeas and pomegranate in a bowl.','Add lime juice, chaat masala, cumin powder and pink salt.','Toss well. Rest 10 mins for flavours to develop.','Garnish with coriander. Serve with baked corn chips or as a side bowl.']},
+
+ {id:'r24',n:'Chilli-Lime Roasted Veggie Bowl',c:'Mexican Fusion',stripe:'cM',
+  sub:'Sweet peppers and squash kissed with chilli and citrus',
+  bSrv:2,kcal:310,prot:7,fat:7,carbs:52,oil:'1 tsp',
+  esg:'~0.29 kg CO₂e per serving. Roasting concentrates natural sugars — no added sweetener needed.',
+  tip:'High-temperature roasting creates natural sweetness through caramelisation.',
+  tags:'roasted vegetables chilli lime bowl squash peppers brown rice vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Vitamin C Powerhouse',cls:'bb'}],
+  ings:[
+    [1,'cup','butternut squash, cubed'],
+    [1,'','red bell pepper, sliced'],
+    [1,'','yellow bell pepper, sliced'],
+    [0.5,'cup','red onion, wedged'],
+    [1,'tsp','avocado oil'],
+    [0.5,'tsp','chilli powder'],
+    [0.5,'tsp','smoked paprika'],
+    [1,'tbsp','lime juice'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Brown rice + guacamole to serve'],
+  ],
+  steps:['Toss all vegetables with avocado oil, chilli, paprika, lime juice and pink salt.','Spread on a baking tray. Roast at 210°C for 25 mins, turning once, until caramelised and charred at edges.','Serve over brown rice bowls with a spoon of simple guacamole.']},
+
+ // THAI
+ {id:'r25',n:'Thai Green Curry Khichdi',c:'Indo-Thai Fusion',stripe:'cT',
+  sub:"India's comfort grain bowl elevated with Thai aromatics",
+  bSrv:2,kcal:370,prot:14,fat:9,carbs:58,oil:'1 tsp',
+  esg:'~0.45 kg CO₂e per serving. One-pot cooking saves significant energy versus multi-dish preparation.',
+  tip:"Khichdi is India's original healing food — this fusion version adds Thai anti-inflammatory aromatics for a double wellness boost.",
+  tags:'thai green curry khichdi moong dal brown rice coconut vegan one pot',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Gut-Healing',cls:'bb'},{t:'One-Pot',cls:'ba'}],
+  ings:[
+    [0.5,'cup','brown rice'],
+    [0.25,'cup','yellow moong dal'],
+    [1,'tsp','coconut oil'],
+    [1,'tbsp','Thai green curry paste (vegan)'],
+    [150,'ml','light coconut milk'],
+    [400,'ml','vegetable broth'],
+    [1,'cup','mixed greens (bok choy, peas, broccoli)'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tbsp','lime juice'],
+    [1,'handful','Thai basil'],
+  ],
+  steps:['Rinse rice and dal together. Heat coconut oil in heavy pot. Fry curry paste 1 min until fragrant.','Add rice and dal, stir to coat with paste. Add broth and coconut milk.','Bring to boil, reduce heat, cover and cook 25 mins. Add vegetables in last 5 mins.','Finish with lime juice, pink salt and Thai basil.']},
+
+ {id:'r26',n:'Peanut Soba Noodle Salad',c:'Thai Fusion',stripe:'cT',
+  sub:'Cold buckwheat noodles in a Thai-inspired peanut dressing',
+  bSrv:2,kcal:385,prot:18,fat:14,carbs:48,oil:'1 tsp',
+  esg:'~0.43 kg CO₂e per serving. Buckwheat grows in poor soil without fertilisers — one of the most sustainable grains.',
+  tip:"Rinsing soba in cold water isn't optional — it removes surface starch and prevents clumping.",
+  tags:'peanut soba noodle salad thai edamame cabbage buckwheat vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Heart-Healthy',cls:'bb'}],
+  ings:[
+    [100,'g','soba noodles (100% buckwheat)'],
+    [1,'cup','shredded purple cabbage'],
+    [0.5,'cup','carrot, julienned'],
+    [0.5,'cup','edamame'],
+    [2,'tbsp','natural peanut butter'],
+    [1,'tbsp','tamari sauce'],
+    [1,'tbsp','lime juice'],
+    [0.5,'tsp','grated ginger'],
+    [0.5,'tsp','coconut sugar'],
+    [1,'tsp','sesame oil'],
+    [2,'tbsp','warm water'],
+  ],
+  steps:['Cook soba per packet. Rinse under cold water immediately. Drain well.','Whisk all dressing ingredients together until smooth and creamy.','Combine noodles, cabbage, carrot and edamame. Pour dressing over and toss.','Garnish with crushed peanuts, sesame seeds and mint. Serve chilled or at room temperature.']},
+
+ {id:'r27',n:'Lemongrass Tofu Skewers',c:'Thai Fusion',stripe:'cT',
+  sub:'Fragrant Thai lemongrass marinade on charred tofu',
+  bSrv:2,kcal:195,prot:18,fat:9,carbs:10,oil:'1 tsp',
+  esg:'~0.30 kg CO₂e per serving. Lemongrass is a perennial grass that regrows after harvesting — near-zero cultivation footprint.',
+  tip:'Overnight marination transforms tofu from bland to deeply flavoured — the secret to restaurant-quality results.',
+  tags:'lemongrass tofu skewers grilled thai vegan high protein galangal',
+  badges:[{t:'Vegan',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'Grilled · Low Fat',cls:'ba'}],
+  ings:[
+    [250,'g','extra-firm tofu, pressed and cubed'],
+    [2,'stalks','lemongrass, white part minced'],
+    [1,'tbsp','tamari sauce'],
+    [1,'tsp','sesame oil'],
+    [0.5,'tsp','coconut sugar'],
+    [1,'tsp','lime zest + lime juice'],
+    [1,'tsp','galangal or ginger, grated'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Red chilli & cucumber to garnish'],
+  ],
+  steps:['Blend lemongrass, tamari, sesame oil, coconut sugar, lime, galangal and pink salt into a marinade.','Marinate tofu cubes at least 1 hour (overnight is best).','Thread onto skewers. Grill or air-fry at 200°C for 15 mins, turning midway.','Serve with cucumber ribbons and chilli garnish.']},
+
+ {id:'r28',n:'Thai Papaya & Pomegranate Bowl',c:'Thai Fusion',stripe:'cT',
+  sub:'Refreshing Som Tum inspired fruit and sprout bowl',
+  bSrv:2,kcal:155,prot:5,fat:4,carbs:24,oil:'0',
+  esg:'~0.17 kg CO₂e per serving. Raw, no-cook dish. Pomegranate trees are drought-resistant and sequester significant carbon.',
+  tip:'Green papaya contains papain enzyme — a powerful digestive aid that works best when eaten raw.',
+  tags:'papaya pomegranate thai salad raw vegan enzyme sprouts som tum',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Enzyme-Rich',cls:'bb'},{t:'Digestive',cls:'ba'}],
+  ings:[
+    [1,'cup','raw green papaya, shredded'],
+    [0.5,'cup','pomegranate seeds'],
+    [0.25,'cup','moong bean sprouts'],
+    [0.25,'cup','cherry tomatoes, halved'],
+    [2,'tbsp','lime juice'],
+    [1,'tsp','tamari sauce'],
+    [0.5,'tsp','coconut sugar'],
+    [1,'','small red chilli, minced'],
+    [1,'tbsp','crushed peanuts'],
+    [0.25,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Whisk dressing ingredients together. Taste — should be tangy, sweet and spicy in balance.','Combine papaya, sprouts, tomatoes and pomegranate in a bowl.','Pour dressing over. Toss gently. Rest 5 mins.','Top with crushed peanuts. Serve chilled.']},
+
+ // JAPANESE
+ {id:'r29',n:'Miso Glazed Broccoli Ramen',c:'Japanese Fusion',stripe:'cJ',
+  sub:'Healing miso broth meets charred broccoli and silky noodles',
+  bSrv:2,kcal:320,prot:14,fat:6,carbs:52,oil:'0.5 tsp',
+  esg:'~0.38 kg CO₂e per serving. Miso production emits ~90% less CO₂ than an equivalent weight of animal protein.',
+  tip:'Never boil miso — the beneficial live cultures are destroyed above 70°C. Always add at the very end.',
+  tags:'miso broccoli ramen noodles probiotic vegan japanese',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Probiotic',cls:'bb'},{t:'Gut-Friendly',cls:'ba'}],
+  ings:[
+    [100,'g','whole-wheat ramen or soba noodles'],
+    [2,'cups','broccoli florets'],
+    [2,'tbsp','white miso paste'],
+    [500,'ml','kombu or vegetable dashi'],
+    [1,'tsp','tamari sauce'],
+    [0.5,'tsp','sesame oil'],
+    [0.5,'tsp','ginger, grated'],
+    [0.25,'tsp','pink Himalayan salt'],
+    [null,'','Nori sheet, sesame seeds, spring onion to top'],
+  ],
+  steps:['Brush broccoli with ¼ tsp sesame oil and pink salt. Roast at 220°C for 12 mins until charred at tips.','Heat dashi broth. Dissolve miso paste in 2 tbsp warm broth, then whisk back into pot — do not boil after adding miso.','Add tamari and ginger. Cook noodles separately; drain.','Assemble bowls: noodles, broth, charred broccoli, nori, sesame seeds and spring onion.']},
+
+ {id:'r30',n:'Edamame Avocado Sushi Bowl',c:'Japanese Fusion',stripe:'cJ',
+  sub:'Deconstructed sushi — all the flavour, none of the rolling',
+  bSrv:2,kcal:350,prot:13,fat:10,carbs:52,oil:'0',
+  esg:'~0.35 kg CO₂e per serving. Nori (seaweed) farming actually absorbs CO₂ from the ocean.',
+  tip:'The bowl presentation should be as beautiful as a plated sushi platter — eat with your eyes first, then your chopsticks.',
+  tags:'sushi bowl edamame avocado japanese nori cucumber omega 3 vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Omega-3 Rich',cls:'bb'}],
+  ings:[
+    [1,'cup','short-grain brown rice, cooked'],
+    [1,'tbsp','rice vinegar'],
+    [0.5,'tsp','coconut sugar'],
+    [0.5,'','avocado, sliced'],
+    [0.5,'cup','shelled edamame'],
+    [0.5,'','cucumber, julienned'],
+    [0.5,'','carrot, julienned'],
+    [1,'sheet','toasted nori, cut into strips'],
+    [1,'tbsp','tamari sauce for drizzling'],
+    [0.5,'tsp','sesame seeds'],
+    [null,'','Pinch of pink Himalayan salt'],
+  ],
+  steps:['Season warm cooked rice with rice vinegar, coconut sugar and pink salt. Fold gently and cool slightly.','Arrange rice in bowls. Neatly arrange avocado, edamame, cucumber, carrot and nori strips on top.','Drizzle tamari over the bowl. Sprinkle sesame seeds.','Serve with a small side of pickled ginger and wasabi if desired.']},
+
+ // MEDITERRANEAN
+ {id:'r31',n:"Za'atar Roasted Cauliflower Steak",c:'Mediterranean Fusion',stripe:'cMed',
+  sub:'Whole roasted cauliflower slab with Levantine herb crust',
+  bSrv:2,kcal:195,prot:8,fat:9,carbs:20,oil:'1 tsp',
+  esg:"~0.22 kg CO₂e per serving. Za'atar herbs (thyme, oregano, sumac) are drought-resistant shrubs requiring minimal water.",
+  tip:'This is the most visually stunning dish in this collection — worthy of a dinner party centrepiece.',
+  tags:'zaatar cauliflower steak roasted mediterranean vegan tahini pomegranate',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Anti-Inflammatory',cls:'bb'},{t:'Showstopper',cls:'ba'}],
+  ings:[
+    [1,'large',"cauliflower, cut into 2cm steaks"],
+    [1.5,'tbsp',"za'atar spice blend"],
+    [1,'tsp','extra virgin olive oil'],
+    [1,'tbsp','lemon juice'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Tahini drizzle & pomegranate seeds to serve'],
+    [null,'','Simple green salad on the side'],
+  ],
+  steps:["Mix olive oil, lemon juice, za'atar and pink salt into a paste. Rub generously over cauliflower steaks.",'Sear steaks on a hot grill pan 2 mins each side until char marks appear.','Transfer to oven at 200°C for 15 mins until tender through.','Plate on a pool of tahini. Garnish with pomegranate and fresh herbs.']},
+
+ {id:'r32',n:'Shakshuka with Spiced Moong',c:'Indo-Mediterranean Fusion',stripe:'cMed',
+  sub:'Middle Eastern tomato sauce enriched with golden lentils',
+  bSrv:2,kcal:310,prot:20,fat:11,carbs:30,oil:'1 tsp',
+  esg:'~0.42 kg CO₂e per serving. Eggs have a 6× lower carbon footprint than red meat at equivalent protein.',
+  tip:'Moong dal adds a filling protein and fibre base that traditional shakshuka lacks — making this a complete one-pan meal.',
+  tags:'shakshuka moong eggs brunch vegetarian cumin turmeric mediterranean',
+  badges:[{t:'Vegetarian',cls:'bg'},{t:'High Protein',cls:'bb'},{t:'Brunch-Perfect',cls:'ba'}],
+  ings:[
+    [0.5,'cup','yellow moong dal, half-cooked'],
+    [400,'g','crushed tomatoes'],
+    [1,'tsp','olive oil'],
+    [1,'','onion, diced'],
+    [1,'tsp','cumin seeds'],
+    [0.5,'tsp','smoked paprika'],
+    [0.5,'tsp','turmeric'],
+    [4,'','large eggs'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Whole-grain pita or roti to serve'],
+  ],
+  steps:['Heat olive oil. Sauté cumin seeds and onion until golden.','Add paprika and turmeric. Cook 30 sec. Add crushed tomatoes and pink salt. Simmer 8 mins.','Stir in half-cooked moong dal. Simmer 5 more mins.','Make 4 wells in sauce. Crack one egg into each. Cover and cook on low heat 5–6 mins until whites just set. Serve with pita or roti.']},
+
+ {id:'r33',n:'Tabbouleh Masala Salad',c:'Indo-Mediterranean Fusion',stripe:'cMed',
+  sub:'Lebanese herb salad with an Indian cumin-coriander twist',
+  bSrv:4,kcal:175,prot:6,fat:3,carbs:30,oil:'1 tsp',
+  esg:'~0.21 kg CO₂e per serving. Fresh herbs are some of the most nutrient-dense, lowest-footprint ingredients per calorie available.',
+  tip:'The generous quantity of herbs is not garnish — they are the main ingredient and where all the nutritional magic lives.',
+  tags:'tabbouleh masala salad parsley mint coriander bulgur quinoa raw vegan',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Raw · Alkalising',cls:'bb'}],
+  ings:[
+    [0.5,'cup','cooked bulgur wheat or quinoa'],
+    [2,'cups','flat-leaf parsley, finely chopped'],
+    [0.5,'cup','fresh mint, chopped'],
+    [0.5,'cup','fresh coriander, chopped'],
+    [3,'','ripe tomatoes, finely diced'],
+    [0.25,'','red onion, finely diced'],
+    [2,'tbsp','lemon juice'],
+    [1,'tsp','olive oil'],
+    [0.5,'tsp','roasted cumin powder'],
+    [0.5,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Cool the cooked bulgur/quinoa completely.','Combine all chopped herbs, tomatoes and onion in a large bowl.','Whisk lemon juice, olive oil, cumin powder and pink salt. Pour over salad.','Add cooled grain. Toss thoroughly. Rest 15 mins before serving.']},
+
+ {id:'r34',n:'Greek Spinach Moussaka',c:'Mediterranean Fusion',stripe:'cMed',
+  sub:'Layered eggplant bake with spiced lentil in place of mince',
+  bSrv:4,kcal:290,prot:16,fat:6,carbs:42,oil:'1 tsp',
+  esg:'~0.40 kg CO₂e per serving. Lentil moussaka uses ~85% less water than a traditional lamb moussaka.',
+  tip:'Salt eggplant slices and rest 20 mins before grilling — essential for a richer, less watery moussaka.',
+  tags:'moussaka eggplant lentil spinach baked vegetarian greek mediterranean',
+  badges:[{t:'Vegetarian',cls:'bg'},{t:'High Fibre',cls:'bb'},{t:'Baked · Low Fat',cls:'ba'}],
+  ings:[
+    [2,'large','eggplants, sliced lengthways'],
+    [1,'cup','green lentils, boiled'],
+    [1,'cup','baby spinach'],
+    [1,'tsp','olive oil'],
+    [0.5,'tsp','cinnamon + ¼ tsp nutmeg'],
+    [1,'cup','tomato sauce with oregano'],
+    [3,'tbsp','low-fat Greek yoghurt (topping)'],
+    [1,'','egg (topping)'],
+    [0.5,'tsp','pink Himalayan salt'],
+  ],
+  steps:['Brush eggplant slices with olive oil and pink salt. Grill until softened and golden.','Sauté lentils with tomato sauce, cinnamon, nutmeg and spinach 5 mins.','Layer eggplant and lentil filling alternately in a baking dish. Repeat layers.','Whisk yoghurt + egg + pinch nutmeg as topping; pour over top layer. Bake at 180°C for 30 mins until golden.']},
+
+ {id:'r35',n:'Harissa Lentil Stuffed Peppers',c:'Mediterranean Fusion',stripe:'cMed',
+  sub:'Colourful bell peppers filled with North African spiced lentils',
+  bSrv:4,kcal:265,prot:13,fat:4,carbs:44,oil:'1 tsp',
+  esg:'~0.31 kg CO₂e per serving. Bell peppers have an extremely low water footprint and are rich in Vitamin C per calorie.',
+  tip:'Harissa can be made fresh in minutes: blend 3 dried red chillies + 1 tsp cumin + 1 tsp coriander + 1 garlic clove + 1 tbsp olive oil.',
+  tags:'harissa lentil stuffed peppers baked vegan vitamin c mediterranean',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Vitamin C + Iron',cls:'bb'}],
+  ings:[
+    [4,'large','mixed bell peppers, tops cut off'],
+    [1,'cup','green lentils, boiled'],
+    [0.5,'cup','cooked brown rice'],
+    [1,'tbsp','harissa paste'],
+    [1,'tsp','olive oil'],
+    [0.5,'cup','cherry tomatoes, halved'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [null,'','Lemon juice & fresh coriander to finish'],
+  ],
+  steps:['Mix lentils, rice, harissa paste, olive oil, tomatoes and pink salt into a filling.','Stuff each pepper firmly with filling. Replace tops.','Stand peppers upright in a baking dish. Add 50ml water to base. Cover with foil.','Bake at 190°C for 30 mins. Uncover last 5 mins. Serve with lemon and coriander.']},
+
+ {id:'r36',n:'Falafel Burrito Bowl',c:'Mediterranean Fusion',stripe:'cMed',
+  sub:'Middle Eastern falafel meets the Mexican grain bowl — a grand finale',
+  bSrv:2,kcal:440,prot:19,fat:10,carbs:68,oil:'1 tsp',
+  esg:'~0.48 kg CO₂e per serving. This bowl provides all essential amino acids from chickpeas, rice and beans combined.',
+  tip:'A complete nutritional triumph — all essential amino acids from chickpeas, rice and beans combined.',
+  tags:'falafel burrito bowl chickpea brown rice black beans tahini vegan complete protein',
+  badges:[{t:'Vegan',cls:'bg'},{t:'Complete Protein',cls:'bb'},{t:'Crowd Pleaser',cls:'ba'}],
+  ings:[
+    [1,'cup','boiled chickpeas'],
+    [0.25,'cup','chickpea flour'],
+    [1,'tsp','cumin + coriander powder each'],
+    [0.5,'tsp','pink Himalayan salt'],
+    [1,'tsp','avocado oil (for brushing)'],
+    [1,'cup','brown rice, cooked'],
+    [0.5,'cup','black beans, cooked'],
+    [2,'tbsp','tahini sauce (tahini + lemon + garlic + water)'],
+    [null,'','Shredded lettuce, tomato salsa, pickled onions'],
+  ],
+  steps:['Blend chickpeas with flour, cumin, coriander and pink salt. Form into small balls. Brush with oil. Air-fry at 200°C for 15 mins until golden.','Blend tahini sauce ingredients with enough water to create a pourable consistency.','Build bowls: rice base, black beans, shredded lettuce, salsa and pickled onions.','Add 4–5 falafel balls per bowl. Drizzle tahini sauce generously. Serve immediately.']}
+];
+
+// ═══════════════════════════════════════════
+// SERVING STATE (per recipe id)
+// ═══════════════════════════════════════════
+const srvState = {};
+R.forEach(r => { srvState[r.id] = r.bSrv; });
+
+// ═══════════════════════════════════════════
+// RENDER INGREDIENT QUANTITY
+// ═══════════════════════════════════════════
+function renderIngAmt(qty, unit, rid) {
+  if (qty === null) return '<span class="ia" style="color:#999;font-style:italic;min-width:54px;">—</span>';
+  const ratio = srvState[rid] / R.find(r=>r.id===rid).bSrv;
+  const scaled = qty * ratio;
+  const num = fmtNum(scaled);
+  const disp = unit ? num + ' ' + unit : num;
+  return `<span class="ia" id="ia-${rid}-${Math.round(qty*1000)}-${unit.replace(/\s/g,'_')}">${disp}</span>`;
+}
+
+// ═══════════════════════════════════════════
+// BUILD RECIPE HTML
+// ═══════════════════════════════════════════
+function buildRecipe(r) {
+  const s = srvState[r.id];
+  const ratio = s / r.bSrv;
+  const kcal = Math.round(r.kcal * ratio);
+  const prot = (r.prot * ratio).toFixed(1);
+  const fat  = (r.fat  * ratio).toFixed(1);
+  const carbs= (r.carbs* ratio).toFixed(1);
+  const rIdx = R.indexOf(r) + 1;
+
+  const bHtml = r.badges.map(b=>`<span class="badge ${b.cls}">${b.t}</span>`).join('');
+
+  // Ingredients with scalable amounts
+  const ingHtml = r.ings.map((ing,i) => {
+    const [qty, unit, name] = ing;
+    let amtHtml;
+    if (qty === null) {
+      amtHtml = `<span class="ia" style="color:#aaa;font-size:9.5px;min-width:54px;font-style:italic;">to taste</span>`;
+    } else {
+      const scaled = qty * ratio;
+      const num = fmtNum(scaled);
+      const disp = unit ? num + ' ' + unit : num;
+      amtHtml = `<span class="ia" id="ia_${r.id}_${i}">${disp}</span>`;
+    }
+    return `<li>${amtHtml}<span>${name}</span></li>`;
+  }).join('');
+
+  const stepHtml = r.steps.map((st,i)=>
+    `<div class="step"><div class="sn">${i+1}</div><p>${st}</p></div>`).join('');
+
+  return `<div class="r-card ${r.stripe}">
+    <div class="r-head">
+      <div class="r-meta">
+        <span class="r-num">Recipe ${String(rIdx).padStart(2,'0')}</span>
+        <span class="r-badge-c">${r.c}</span>
+      </div>
+      <div class="r-title">${r.n}</div>
+      <div class="r-sub">${r.sub}</div>
+      <div class="badges">${bHtml}</div>
+    </div>
+    <div class="r-body">
+      <div class="srv-row">
+        <span class="srv-lbl">Servings</span>
+        <button class="sbtn" onclick="adjServ('${r.id}',-1)">−</button>
+        <span class="srv-n" id="sc_${r.id}">${s}</span>
+        <button class="sbtn" onclick="adjServ('${r.id}',1)">+</button>
+        <span class="srv-note">← ingredients &amp; nutrition auto-update</span>
+      </div>
+      <div class="r-grid">
+        <div>
+          <div class="col-h">Ingredients</div>
+          <ul class="ing-list" id="inglist_${r.id}">${ingHtml}</ul>
+        </div>
+        <div>
+          <div class="col-h">Method</div>
+          ${stepHtml}
+          <div class="nut-row">
+            <div class="np"><span class="nv" id="nv_kcal_${r.id}">${kcal}</span><span class="nl">Kcal</span></div>
+            <div class="np"><span class="nv" id="nv_prot_${r.id}">${prot}g</span><span class="nl">Protein</span></div>
+            <div class="np"><span class="nv" id="nv_fat_${r.id}">${fat}g</span><span class="nl">Fat</span></div>
+            <div class="np"><span class="nv" id="nv_carbs_${r.id}">${carbs}g</span><span class="nl">Carbs</span></div>
+            <div class="np"><span class="nv">${r.oil}</span><span class="nl">Oil/Srv</span></div>
+          </div>
+          <div class="esg-row">
+            <div class="esg-icon">🌿</div>
+            <div class="esg-text"><strong>ESG Footprint</strong><br>${r.esg}</div>
+          </div>
+          <div class="tip"><strong>Chef's Tip</strong> — ${r.tip}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// SERVING ADJUSTMENT — updates ingredients + nutrition live
+// ═══════════════════════════════════════════
+function adjServ(rid, delta) {
+  const r = R.find(x=>x.id===rid);
+  if (!r) return;
+  let val = srvState[rid] + delta;
+  if (val < 1) val = 1;
+  if (val > 20) val = 20;
+  srvState[rid] = val;
+  const ratio = val / r.bSrv;
+
+  // Update serving counter
+  const sc = document.getElementById('sc_' + rid);
+  if (sc) sc.textContent = val;
+
+  // Update ingredient amounts
+  const ingList = document.getElementById('inglist_' + rid);
+  if (ingList) {
+    const items = ingList.querySelectorAll('li');
+    r.ings.forEach((ing, i) => {
+      const [qty, unit] = ing;
+      if (qty === null) return; // non-scalable, skip
+      const el = document.getElementById(`ia_${rid}_${i}`);
+      if (!el) return;
+      const scaled = qty * ratio;
+      const num = fmtNum(scaled);
+      el.textContent = unit ? num + ' ' + unit : num;
+    });
+  }
+
+  // Update nutrition
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+  set(`nv_kcal_${rid}`, Math.round(r.kcal * ratio));
+  set(`nv_prot_${rid}`, (r.prot * ratio).toFixed(1) + 'g');
+  set(`nv_fat_${rid}`,  (r.fat  * ratio).toFixed(1) + 'g');
+  set(`nv_carbs_${rid}`,(r.carbs* ratio).toFixed(1) + 'g');
+}
+
+// ═══════════════════════════════════════════
+// STATIC PAGE BUILDERS
+// ═══════════════════════════════════════════
+function buildCoverHTML() {
+  return `<div class="cover">
+    <div class="c-corner tl"></div><div class="c-corner tr"></div>
+    <div class="c-corner bl"></div><div class="c-corner br"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(201,168,76,.09) 0%,transparent 70%);pointer-events:none;"></div>
+    <div class="c-logo">BAS</div>
+    <div class="c-series">BAS Wellness Series · Volume II</div>
+    <div class="c-title"><em>Fusion</em><br>Wellness Kitchen</div>
+    <div class="c-sub">36 Healthy Vegetarian Recipes</div>
+    <div class="c-div"></div>
+    <div class="c-author">Curated with Love by Amish Shah 💛</div>
+    <div class="c-author-role">
+      Founder &amp; Principal Owner<br>
+      Bhramaastra Advisory Services<br>
+      Strategic Advisory · Governance · ESG · Digital Transformation<br>
+      <a href="https://www.bhramaastraadvisory.com" target="_blank" style="color:var(--gold-light);font-size:9px;letter-spacing:1px;text-decoration:none;opacity:.8;">www.bhramaastraadvisory.com</a>
+    </div>
+    <div class="c-tag">A personal passion for food — researched and designed with love as a contribution to Mother Earth and all who share her table.</div>
+    <div class="c-stats">
+      <div class="c-stat"><span class="n">36</span><span class="l">Recipes</span></div>
+      <div class="c-stat"><span class="n">7</span><span class="l">Cuisines</span></div>
+      <div class="c-stat"><span class="n">100%</span><span class="l">Vegetarian</span></div>
+      <div class="c-stat"><span class="n">Low</span><span class="l">Oil &amp; Sugar</span></div>
+    </div>
+  </div>`;
+}
+
+function buildSec(num, emoji, title, sub, desc) {
+  return `<div class="sec-pg">
+    <div class="sec-num">${String(num).padStart(2,'0')}</div>
+    <div>
+      <div class="sec-tag">${emoji} ${title}</div>
+      <div class="sec-h">${sub}</div>
+      <div class="sec-p">${desc}</div>
+    </div>
+  </div>`;
+}
+
+function buildWellnessIntro() {
+  return `<div class="inner-pg dark">
+    <div class="ip-sub">Our Philosophy</div>
+    <div class="ip-h dh">The Art of Conscious Eating</div>
+    <div class="wg">
+      <div class="wc dk"><div class="wi">🧂</div><h4>Pink Himalayan Salt</h4><p class="dp">Rich in 84+ trace minerals, gentler on blood pressure, adds subtle depth that refined salt cannot match.</p></div>
+      <div class="wc dk"><div class="wi">🌿</div><h4>Natural Sweeteners</h4><p class="dp">Jaggery, coconut sugar, raw honey, dates or stevia — preserving sweetness while reducing glycaemic load.</p></div>
+      <div class="wc dk"><div class="wi">💧</div><h4>Minimal Oil</h4><p class="dp">No more than 1–2 tsp oil per serving. Cold-pressed coconut, sesame or avocado oil for maximum nutrition.</p></div>
+      <div class="wc dk"><div class="wi">🌏</div><h4>Global Fusion</h4><p class="dp">Seven world cuisines — turmeric meets miso, rajma meets tacos, palak meets pesto. Tradition reimagined.</p></div>
+      <div class="wc dk"><div class="wi">🥗</div><h4>Whole Foods First</h4><p class="dp">Unrefined grains, legumes, seasonal vegetables. Processed ingredients are intentionally absent.</p></div>
+      <div class="wc dk"><div class="wi">🌱</div><h4>ESG Conscious</h4><p class="dp">Every recipe includes a CO₂ footprint estimate and a simple personal offset action — cooking with the planet in mind.</p></div>
+    </div>
+  </div>`;
+}
+
+function buildWellnessTips() {
+  return `<div class="inner-pg dark">
+    <div class="ip-sub">Kitchen Wisdom</div>
+    <div class="ip-h dh">5 Golden Wellness Rules</div>
+    <div class="wg">
+      <div class="wc dk"><div class="wi">🧂</div><h4>Season Mindfully</h4><p class="dp">Replace table salt with pink Himalayan salt everywhere. Season at the end of cooking for more impact with less quantity.</p></div>
+      <div class="wc dk"><div class="wi">🍯</div><h4>Sweeten Naturally</h4><p class="dp">Use jaggery, date paste, coconut sugar, raw honey or stevia. Start with half the quantity — your palate adjusts within 3 weeks.</p></div>
+      <div class="wc dk"><div class="wi">🥄</div><h4>Less Oil, More Flavour</h4><p class="dp">Toast spices in a dry pan before adding oil. One teaspoon of good cold-pressed oil beats a tablespoon of refined oil.</p></div>
+      <div class="wc dk"><div class="wi">🌡️</div><h4>Respect Probiotics</h4><p class="dp">Never heat miso, yoghurt or fermented ingredients above 65°C. Always add them off the heat to preserve living cultures.</p></div>
+      <div class="wc dk"><div class="wi">🥗</div><h4>Colour = Nutrition</h4><p class="dp">Aim for 5 different colours on every plate. Each colour represents different phytonutrients — more variety = more complete nutrition.</p></div>
+      <div class="wc dk"><div class="wi">🌍</div><h4>Cook for the Planet</h4><p class="dp">Choose seasonal and local produce whenever possible. Every plant-based meal saves ~1.5 kg CO₂ vs a meat-based equivalent.</p></div>
+    </div>
+  </div>`;
+}
+
+function buildGlossary() {
+  return `<div class="inner-pg light">
+    <div class="ip-sub">Quick Reference</div>
+    <div class="ip-h lh">Wellness Ingredient Glossary</div>
+    <dl class="glos-g">
+      <div class="gi"><dt>Pink Himalayan Salt</dt><dd>Ancient sea salt with 84 trace minerals. Gentler on blood pressure. Use 1:1 as substitute for table salt.</dd></div>
+      <div class="gi"><dt>Coconut Sugar</dt><dd>Low-GI sweetener from coconut palm sap. Retains trace minerals. Substitute 1:1 for white sugar.</dd></div>
+      <div class="gi"><dt>Date Paste</dt><dd>Blended medjool dates + water. Rich in iron and fibre. Natural sweetener in sauces and mole.</dd></div>
+      <div class="gi"><dt>Jaggery Powder</dt><dd>Unrefined cane or palm sugar. Retains iron and B vitamins. Available at Indian grocery stores.</dd></div>
+      <div class="gi"><dt>Tamari Sauce</dt><dd>Gluten-free Japanese soy sauce with richer, less salty flavour. Substitute for regular soy sauce 1:1.</dd></div>
+      <div class="gi"><dt>Nutritional Yeast</dt><dd>Deactivated yeast with cheesy, umami flavour. Rich in B12 and protein. Dairy-free cheese substitute.</dd></div>
+      <div class="gi"><dt>Agar-Agar</dt><dd>Plant-based gelling agent from seaweed. Vegetarian substitute for gelatin. Sets firmer than gelatin.</dd></div>
+      <div class="gi"><dt>Miso Paste</dt><dd>Fermented soybean paste, rich in probiotics. Never boil. White miso is milder; red is stronger.</dd></div>
+      <div class="gi"><dt>Za'atar</dt><dd>Middle Eastern spice blend: thyme, sesame, sumac and salt. Rich in antioxidants.</dd></div>
+      <div class="gi"><dt>Harissa</dt><dd>North African chilli paste with cumin, coriander, garlic. Can be made fresh or purchased sugar-free.</dd></div>
+      <div class="gi"><dt>Wok Hei</dt><dd>The "breath of the wok" — slight char and smokiness achieved by cooking on very high heat.</dd></div>
+      <div class="gi"><dt>Cold-Pressed Oil</dt><dd>Extracted without heat, retaining all nutrients. Coconut, sesame, avocado and olive are preferred.</dd></div>
+    </dl>
+  </div>`;
+}
+
+function buildDisclaimer() {
+  return `<div class="inner-pg dark">
+    <div class="ip-sub">Important Information</div>
+    <div class="ip-h dh">Disclaimers &amp; Notes</div>
+    <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent);margin:0 0 14px;"></div>
+    <p class="disc-p"><strong>Personal Passion Project:</strong> This booklet is a purely personal labour of love by Amish Shah. It has absolutely no connection to, endorsement by, or relation to any professional chef, culinary school, restaurant, or food brand anywhere in the world. Any resemblance to existing named dishes or techniques reflects only the shared global heritage of these cuisines.</p>
+    <p class="disc-p"><strong>Your Health Comes First:</strong> Every individual's body, allergies, intolerances, and health conditions are unique. Please consult a qualified healthcare professional or registered dietitian before making significant changes to your diet. The author takes no responsibility for any adverse reactions to ingredients in these recipes.</p>
+    <p class="disc-p"><strong>Allergy Advisory:</strong> Recipes may contain nuts (peanuts, walnuts, cashews), sesame, soy, dairy, gluten, and eggs. Always verify ingredients for allergen content before preparing or serving to others, especially to children or persons with known food allergies.</p>
+    <p class="disc-p"><strong>Nutritional Information:</strong> All calorie and macro values are approximate estimates for guidance only and may vary based on exact ingredients, brands, and cooking methods used.</p>
+    <p class="disc-p"><strong>ESG Estimates:</strong> CO₂e values are indicative estimates based on published lifecycle assessment data for plant-based ingredients. Provided for educational awareness, not scientific certification.</p>
+    <p class="disc-p" style="color:rgba(201,168,76,.45);font-size:9.5px;letter-spacing:.8px;margin-top:8px;">© Amish Shah · BAS Personal Wellness Series · 2025 · For personal, non-commercial sharing only.</p>
+  </div>`;
+}
+
+function buildClosing() {
+  return `<div class="closing">
+    <div class="cl-logo">BAS</div>
+    <div class="cl-q">"Let food be thy medicine and medicine be thy food."</div>
+    <div class="cl-attr">— Hippocrates · Reimagined for the Modern Table</div>
+    <div class="cl-div"></div>
+    <div class="cl-ded">This booklet is a contribution of love to Mother Earth and to everyone on her — from a heart that finds joy, healing, and creativity in food. Every recipe here was researched, imagined, and designed as a gift to the world.<br><br>May your cooking be joyful, your table be full, and your health be abundant. 🙏</div>
+    <div class="cl-heart">💛</div>
+    <div class="cl-name">Amish Shah</div>
+    <div class="cl-role">
+      Founder &amp; Principal Owner · Bhramaastra Advisory Services<br>
+      Strategic Advisory · Governance · ESG · Digital Transformation<br>
+      <a href="https://www.bhramaastraadvisory.com" target="_blank" style="color:var(--gold-light);font-size:9px;opacity:.8;text-decoration:none;">www.bhramaastraadvisory.com</a>
+    </div>
+    <a class="yt-btn" href="https://www.youtube.com/@BhramaastraAdvisory" target="_blank">▶ YouTube Channel</a>
+    <div class="cl-year">With Love for Food · Amish 💛 · 2025</div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+// BUILD ALL PAGES
+// Page layout: cover=full-spread (page 0+1), then paired pages
+// Even index = left, Odd = right
+// Structure: 0=cover(full), 2=wellness intro, 4=sec Indian, 6=r1...
+// We use a flat array where each entry is HTML for one half-page
+// Page 0 is special COVER (full spread, no split)
+// ═══════════════════════════════════════════
+const PAGES = [];
+
+// Page 0: COVER (special — shown as full spread)
+PAGES.push({cover:true, html: buildCoverHTML()});
+
+// Page 1: blank back of cover (right side when cover is shown) -> just a placeholder
+// We'll handle cover separately — after cover, pages come in pairs
+
+// We put content as pairs: [leftHTML, rightHTML]
+// Each "spread" is 2 pages
+const spreads = [];
+
+spreads.push([buildWellnessIntro(), buildSec(1,'🇮🇳','Indian Fusion · Recipes 1–6','The Spice Route Reimagined',"Ancient Ayurvedic spices meet global techniques — turmeric, cumin, coriander and asafoetida travel the Silk Road to marry with pesto, pasta, hummus and panna cotta.")]);
+spreads.push([buildRecipe(R[0]),  buildRecipe(R[1])]);
+spreads.push([buildRecipe(R[2]),  buildRecipe(R[3])]);
+spreads.push([buildRecipe(R[4]),  buildRecipe(R[5])]);
+spreads.push([buildSec(2,'🇨🇳','Chinese Fusion · Recipes 7–12','Wok Wisdom, Reimagined',"The art of the wok — high heat, minimal oil, maximum flavour. Five-spice, ginger, sesame and soy sauce travel from Beijing to Bombay and beyond."), buildRecipe(R[6])]);
+spreads.push([buildRecipe(R[7]),  buildRecipe(R[8])]);
+spreads.push([buildRecipe(R[9]),  buildRecipe(R[10])]);
+spreads.push([buildRecipe(R[11]), buildSec(3,'🇮🇹','Italian Fusion · Recipes 13–18','La Dolce Vita, Lightened',"From Sicily to Gujarat — Italy's commitment to quality ingredients marries beautifully with Indian spice, whole grains and the philosophy of less-is-more.")]);
+spreads.push([buildRecipe(R[12]), buildRecipe(R[13])]);
+spreads.push([buildRecipe(R[14]), buildRecipe(R[15])]);
+spreads.push([buildRecipe(R[16]), buildRecipe(R[17])]);
+spreads.push([buildSec(4,'🌮','Mexican Fusion · Recipes 19–24','¡Viva la Fusión!',"Smoky, colourful and fiesta-bright — Mexico's bold flavours of avocado, lime, corn and chilli meet the warmth of Indian spices in a joyful collision."), buildRecipe(R[18])]);
+spreads.push([buildRecipe(R[19]), buildRecipe(R[20])]);
+spreads.push([buildRecipe(R[21]), buildRecipe(R[22])]);
+spreads.push([buildRecipe(R[23]), buildSec(5,'🇹🇭','Thai Fusion · Recipes 25–28','The Balance of Five Tastes',"Thai cuisine's philosophy of balancing sweet, sour, salty, spicy and bitter is a nutritionist's dream. Lemongrass, galangal, kaffir lime and coconut — food as medicine.")]);
+spreads.push([buildRecipe(R[24]), buildRecipe(R[25])]);
+spreads.push([buildRecipe(R[26]), buildRecipe(R[27])]);
+spreads.push([buildSec(6,'🇯🇵','Japanese Fusion · Recipes 29–30','Umami & Wabi-Sabi',"Japan's philosophy of less-is-more in cooking is pure wellness — miso, seaweed, buckwheat and fermented flavours that nourish body and calm the mind."), buildRecipe(R[28])]);
+spreads.push([buildRecipe(R[29]), buildSec(7,'🌿','Mediterranean · Recipes 31–36','The Blue Zone Kitchen',"The Mediterranean diet is the world's most studied healthy eating pattern. Olive oil, legumes, herbs and vegetables — the foundation of longevity, reimagined with Indian flair.")]);
+spreads.push([buildRecipe(R[30]), buildRecipe(R[31])]);
+spreads.push([buildRecipe(R[32]), buildRecipe(R[33])]);
+spreads.push([buildRecipe(R[34]), buildRecipe(R[35])]);
+spreads.push([buildWellnessTips(), buildGlossary()]);
+spreads.push([buildDisclaimer(),   buildClosing()]);
+
+// ═══════════════════════════════════════════
+// BOOK NAVIGATION STATE
+// spreadIdx: 0 = cover, 1..N = spreads
+// ═══════════════════════════════════════════
+let spreadIdx = 0;
+let isFlipping = false;
+const TOTAL_SPREADS = 1 + spreads.length; // 1 cover + spreads
+
+function render() {
+  const coverEl = document.getElementById('cover-spread');
+  const leftS   = document.getElementById('left-scroller');
+  const rightS  = document.getElementById('right-scroller');
+  const spine    = document.querySelector('.spine');
+
+  if (spreadIdx === 0) {
+    // Full-spread cover
+    coverEl.style.display = 'block';
+    coverEl.innerHTML = PAGES[0].html;
+    leftS.innerHTML  = '';
+    rightS.innerHTML = '';
+    if(spine) spine.style.display = 'none';
+  } else {
+    coverEl.style.display = 'none';
+    if(spine) spine.style.display = 'block';
+    const sp = spreads[spreadIdx - 1];
+    leftS.innerHTML  = sp[0] || '';
+    rightS.innerHTML = sp[1] || '';
+    leftS.scrollTop  = 0;
+    rightS.scrollTop = 0;
+  }
+
+  document.getElementById('prev-btn').disabled = spreadIdx <= 0;
+  document.getElementById('next-btn').disabled = spreadIdx >= TOTAL_SPREADS - 1;
+  document.getElementById('page-counter').textContent =
+    `Spread ${spreadIdx + 1} of ${TOTAL_SPREADS}`;
+  document.getElementById('pfill').style.width =
+    (spreadIdx / (TOTAL_SPREADS - 1) * 100) + '%';
+}
+
+function flipPage(dir) {
+  if (isFlipping) return;
+  const next = spreadIdx + dir;
+  if (next < 0 || next >= TOTAL_SPREADS) return;
+  isFlipping = true;
+
+  const layer = document.getElementById('flip-layer');
+  layer.innerHTML = '';
+
+  // Determine what's currently showing on the "turning" side
+  let turningHTML = '';
+  if (spreadIdx === 0) {
+    turningHTML = PAGES[0].html;
+  } else {
+    const sp = spreads[spreadIdx-1];
+    turningHTML = dir > 0 ? sp[1] : sp[0];
+  }
+
+  const fp = document.createElement('div');
+  fp.style.cssText = `position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:var(--cream);
+    box-shadow:${dir>0?'-':''}8px 0 24px rgba(0,0,0,.3);border-radius:${dir>0?'0 8px 8px 0':'8px 0 0 8px'};`;
+  fp.style.left = dir > 0 ? '50%' : '0';
+  fp.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+  fp.style.transform = 'rotateY(0deg)';
+  fp.style.transition = 'transform 0.48s cubic-bezier(.4,0,.2,1)';
+  fp.style.backfaceVisibility = 'hidden';
+  fp.innerHTML = `<div class="page-scroller">${turningHTML}</div>`;
+  layer.appendChild(fp);
+
+  requestAnimationFrame(()=> requestAnimationFrame(()=>{
+    fp.style.transform = `rotateY(${dir > 0 ? -180 : 180}deg)`;
+    setTimeout(()=>{
+      spreadIdx = next;
+      render();
+      layer.innerHTML = '';
+      isFlipping = false;
+      if('vibrate' in navigator) navigator.vibrate(16);
+    }, 500);
+  }));
+}
+
+function jumpTo(targetSpread) {
+  spreadIdx = Math.max(0, Math.min(targetSpread, TOTAL_SPREADS-1));
+  render();
+  if(document.getElementById('drawer').classList.contains('on')) toggleDrawer();
+}
+
+function goFirst() { jumpTo(0); }
+function goLast()  { jumpTo(TOTAL_SPREADS-1); }
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+function toggleSearch() {
+  const ov = document.getElementById('search-ov');
+  ov.classList.toggle('on');
+  if(ov.classList.contains('on')) {
+    document.getElementById('s-input').focus();
+    document.getElementById('s-results').innerHTML='';
+    document.getElementById('s-input').value='';
+  }
+}
+function doSearch(q) {
+  const rs = document.getElementById('s-results');
+  if(!q.trim()){rs.innerHTML='';return;}
+  const matches = R.filter(r=>
+    r.n.toLowerCase().includes(q.toLowerCase())||
+    r.c.toLowerCase().includes(q.toLowerCase())||
+    r.tags.toLowerCase().includes(q.toLowerCase())
+  );
+  if(!matches.length){rs.innerHTML='<div class="s-item" style="color:rgba(255,255,255,.4);">No results found.</div>';return;}
+  // Find which spread each recipe is in
+  rs.innerHTML = matches.map(r=>{
+    const ri = R.indexOf(r);
+    // spreads layout: cover=0, wellness+sec1=1, r0r1=2, r2r3=3, r4r5=4, sec2+r6=5, r7r8=6, r9r10=7, r11+sec3=8, r12r13=9, r14r15=10, r16r17=11, sec4+r18=12, r19r20=13, r21r22=14, r23+sec5=15, r24r25=16, r26r27=17, sec6+r28=18, r29+sec7=19, r30r31=20, r32r33=21, r34r35=22
+    const recipeSpreadMap = {0:2,1:2,2:3,3:3,4:4,5:4,6:5,7:6,8:6,9:7,10:7,11:8,12:9,13:9,14:10,15:10,16:11,17:11,18:12,19:13,20:13,21:14,22:14,23:15,24:16,25:16,26:17,27:17,28:18,29:19,30:20,31:20,32:21,33:21,34:22,35:22};
+    const si = recipeSpreadMap[ri] || 1;
+    return `<div class="s-item" onclick="jumpFromSearch(${si});toggleSearch();">
+      <strong>${r.n}</strong> · <span style="opacity:.6">${r.c}</span>
+    </div>`;
+  }).join('');
+}
+function jumpFromSearch(si){ jumpTo(si); }
+
+// ═══════════════════════════════════════════
+// DRAWER
+// ═══════════════════════════════════════════
+function toggleDrawer() {
+  document.getElementById('drawer').classList.toggle('on');
+  document.getElementById('dov').classList.toggle('on');
+  document.getElementById('dtoggle').classList.toggle('active');
+}
+
+// KEYBOARD
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight') flipPage(1);
+  if(e.key==='ArrowLeft')  flipPage(-1);
+  if(e.key==='Escape'){
+    if(document.getElementById('search-ov').classList.contains('on')) toggleSearch();
+    if(document.getElementById('drawer').classList.contains('on')) toggleDrawer();
+  }
+});
+
+// SWIPE
+let tx=null;
+document.getElementById('book').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});
+document.getElementById('book').addEventListener('touchend',e=>{
+  if(tx===null) return;
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50) flipPage(dx<0?1:-1);
+  tx=null;
+});
+
+// INIT
+render();
+</script>
+</body>
+</html>
